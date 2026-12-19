@@ -1,0 +1,4 @@
+dataset,majority_label_from_training,n,accuracy,macro_f1,method
+ISOT,0,600,0.5,0.3333333333333333,predict source training majority label; ties choose class0; no test-label tuning
+WELFake,0,600,0.5,0.3333333333333333,predict source training majority label; ties choose class0; no test-label tuning
+LIAR,0,784,0.5714285714285714,0.36363636363636365,predict source training majority label; ties choose class0; no test-label tuning

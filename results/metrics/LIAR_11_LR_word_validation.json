@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_11_LR_word",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "word",
+  "config": {
+    "model": "LR",
+    "rep": "word",
+    "C": 0.1
+  },
+  "validation_accuracy": 0.6027918781725888,
+  "validation_macro_f1": 0.5225767738064129,
+  "train_seconds": 0.2612896249629557
+}

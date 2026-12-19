@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_25_LR_glove",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "glove",
+  "config": {
+    "model": "LR",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.805,
+  "validation_macro_f1": 0.8048780487804879,
+  "train_seconds": 3.8258323748596013
+}

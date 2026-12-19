@@ -1,0 +1,11 @@
+seed: 173
+quick_article_records_per_dataset: 4000
+article_split: [0.70, 0.15, 0.15]
+liar_splits: official
+positive_class: fake
+max_features_per_tfidf_branch: 12000
+word_ngram_range: [1, 2]
+char_ngram_range: [3, 5]
+C_values: [0.1, 1.0, 10.0]
+selection_metric: validation_macro_f1
+embedding: mean_known_pretrained_glove_twitter_25d

@@ -1,0 +1,16 @@
+{
+  "run": "WELFake_23_RF_word",
+  "dataset": "WELFake",
+  "model": "RF",
+  "representation": "word",
+  "config": {
+    "model": "RF",
+    "rep": "word",
+    "n_estimators": 40,
+    "max_depth": 15,
+    "min_samples_leaf": 4
+  },
+  "validation_accuracy": 0.9216666666666666,
+  "validation_macro_f1": 0.9216612264740607,
+  "train_seconds": 3.865614959038794
+}

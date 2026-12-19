@@ -1,0 +1,12 @@
+{
+  "builder": "scripts/build_slides.mjs",
+  "slide_count": 12,
+  "sources": {
+    "results/metrics/experiments.csv": "262d62864d1822a4cd94406327114abd2db17ac9915219102437804863f608b7",
+    "results/metrics/cross_dataset.csv": "15039092b262ce636724169bd2f75b01b906bb1738c3770c1a500b3ca582c00f",
+    "results/metrics/explanations.json": "91d1f43fab54b5a23d4c10e85ea506011345fdd64c3b5894fc08638d64dedbd6",
+    "results/logs/preprocessing.json": "e65a56f91a66a37f1fb7e3b2cae5b04a32261e03eaee71a4573b8afe50acd2d9",
+    "results/logs/environment.json": "3f37ad187196294b2a52fcc1c2e668f90cb08c29503e90054974d721e1aea5a1"
+  },
+  "metric_policy": "All displayed figures are derived from these experiment exports. Accuracy and macro-F1 round to one decimal percent. Latencies use ms per record. Editable chart caches round to 12 significant digits for Excel compatibility; raw experiment exports retain full precision."
+}

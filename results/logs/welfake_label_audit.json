@@ -1,0 +1,16 @@
+{
+  "matched_bodies": 38030,
+  "documented_mapping_agreement": 0.0,
+  "raw_label_crosstab_isot_positive_fake": {
+    "0": {
+      "0": 20923,
+      "1": 0
+    },
+    "1": {
+      "0": 0,
+      "1": 17107
+    }
+  },
+  "documented_zenodo_mapping": "0=fake,1=real",
+  "decision": "Use actual CSV raw label 1=fake,0=real IF agreement to ISOT supports inverse of prose metadata."
+}

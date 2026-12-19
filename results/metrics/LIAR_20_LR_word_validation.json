@@ -1,0 +1,18 @@
+{
+  "run": "LIAR_20_LR_word",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "word",
+  "config": {
+    "model": "LR",
+    "rep": "word",
+    "C": 1.0,
+    "max_features": 6000,
+    "min_df": 3,
+    "max_df": 0.95,
+    "sublinear_tf": false
+  },
+  "validation_accuracy": 0.6675126903553299,
+  "validation_macro_f1": 0.6585020510784703,
+  "train_seconds": 0.269692457979545
+}

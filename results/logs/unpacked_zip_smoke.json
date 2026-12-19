@@ -1,0 +1,39 @@
+{
+  "isolated_zip_inference": [
+    {
+      "dataset": "ISOT",
+      "record_id": "ISOT:True:3012",
+      "actual_label": 0,
+      "cli_output": {
+        "predicted_pattern_label": 0,
+        "label_name": "real-associated pattern",
+        "disclaimer": "This is a text-pattern classifier, not a verified fact-checking system. Predictions require independent evidence and human review."
+      },
+      "exit_code": 0
+    },
+    {
+      "dataset": "WELFake",
+      "record_id": "WELFake:1888",
+      "actual_label": 0,
+      "cli_output": {
+        "predicted_pattern_label": 0,
+        "label_name": "real-associated pattern",
+        "disclaimer": "This is a text-pattern classifier, not a verified fact-checking system. Predictions require independent evidence and human review."
+      },
+      "exit_code": 0
+    },
+    {
+      "dataset": "LIAR",
+      "record_id": "LIAR:11972.json",
+      "actual_label": 0,
+      "cli_output": {
+        "predicted_pattern_label": 1,
+        "label_name": "fake-associated pattern",
+        "disclaimer": "This is a text-pattern classifier, not a verified fact-checking system. Predictions require independent evidence and human review."
+      },
+      "exit_code": 0
+    }
+  ],
+  "isolated_zip_tests": ".........s.                                                              [100%]\n10 passed, 1 skipped in 2.24s\n",
+  "raw_data_present": false
+}

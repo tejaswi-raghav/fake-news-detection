@@ -1,0 +1,19 @@
+{
+  "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpu_count": 8,
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "psutil": "7.2.2",
+    "nltk": "3.10.4"
+  },
+  "seed": 173,
+  "timing": "one process, serial candidates, RF two threads; median 5 batch runs; 20 one-record runs after warmup; preprocessing included; RSS is process snapshot, not isolated peak."
+}

@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_26_SVM_glove",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "glove",
+  "config": {
+    "model": "SVM",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8116666666666666,
+  "validation_macro_f1": 0.8116033444574426,
+  "train_seconds": 3.75937445810996
+}

@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_26_SVM_glove",
+  "dataset": "LIAR",
+  "model": "SVM",
+  "representation": "glove",
+  "config": {
+    "model": "SVM",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6408629441624365,
+  "validation_macro_f1": 0.6239741676572998,
+  "train_seconds": 2.1194174999836832,
+  "n": 784,
+  "accuracy": 0.6352040816326531,
+  "precision": 0.6179245283018868,
+  "recall": 0.3898809523809524,
+  "f1": 0.4781021897810219,
+  "macro_f1": 0.5988550164591384,
+  "weighted_f1": 0.6161054202702979,
+  "confusion_matrix": [
+    [
+      367,
+      81
+    ],
+    [
+      205,
+      131
+    ]
+  ],
+  "roc_auc": 0.6313310480442176,
+  "average_precision": 0.565862363615885,
+  "batch_ms_per_record": 0.022323750890791416,
+  "single_ms_median": 0.4541459493339062,
+  "single_ms_p95": 0.6516122492030263,
+  "artifact_bytes": 926641,
+  "process_rss_mb": 364.6875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

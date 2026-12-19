@@ -1,0 +1,30 @@
+[
+  {
+    "command": "python -m src.evaluate --dataset WELFake",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "stdout": "{'n': 600, 'accuracy': 0.9783333333333334, 'precision': 0.9767441860465116, 'recall': 0.98, 'f1': 0.978369384359401, 'macro_f1': 0.978333273147981, 'weighted_f1': 0.9783332731479809, 'confusion_matrix': [[293, 7], [6, 294]], 'roc_auc': 0.9972333333333334, 'average_precision': 0.9973611205694112}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m src.evaluate --dataset LIAR",
+    "returncode": 0,
+    "expected_returncode": 0,
+    "stdout": "{'n': 784, 'accuracy': 0.6441326530612245, 'precision': 0.5798319327731093, 'recall': 0.6160714285714286, 'f1': 0.5974025974025974, 'macro_f1': 0.6392727272727272, 'weighted_f1': 0.6452541743970315, 'confusion_matrix': [[298, 150], [129, 207]], 'roc_auc': 0.7010987988945578, 'average_precision': 0.637130582888043}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m src.train --mode full",
+    "returncode": 1,
+    "expected_returncode": 1,
+    "stdout": "",
+    "stderr": "Mode/seed mismatch: rerun preprocessing with the same --mode and FND_SEED before training.\n"
+  },
+  {
+    "command": "python -m src.predict --text too short",
+    "returncode": 1,
+    "expected_returncode": 1,
+    "stdout": "",
+    "stderr": "Provide at least five words; very short input falls outside training cleaning rules.\n"
+  }
+]

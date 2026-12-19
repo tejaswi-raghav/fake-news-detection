@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_06_SVM_char",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "char",
+  "config": {
+    "model": "SVM",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9716666666666667,
+  "validation_macro_f1": 0.9716646989374262,
+  "train_seconds": 16.18744262494147
+}

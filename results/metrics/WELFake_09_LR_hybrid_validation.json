@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_09_LR_hybrid",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "hybrid",
+  "config": {
+    "model": "LR",
+    "rep": "hybrid",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.96,
+  "validation_macro_f1": 0.9599995555506172,
+  "train_seconds": 20.300230874912813
+}

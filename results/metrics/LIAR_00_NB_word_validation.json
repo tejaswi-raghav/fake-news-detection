@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_00_NB_word",
+  "dataset": "LIAR",
+  "model": "NB",
+  "representation": "word",
+  "config": {
+    "model": "NB",
+    "rep": "word",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.649746192893401,
+  "validation_macro_f1": 0.6266479894528675,
+  "train_seconds": 0.25227108411490917
+}

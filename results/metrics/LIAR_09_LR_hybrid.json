@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_09_LR_hybrid",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "hybrid",
+  "config": {
+    "model": "LR",
+    "rep": "hybrid",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.666243654822335,
+  "validation_macro_f1": 0.6594870716354788,
+  "train_seconds": 2.040275749983266,
+  "n": 784,
+  "accuracy": 0.6364795918367347,
+  "precision": 0.5947955390334573,
+  "recall": 0.47619047619047616,
+  "f1": 0.5289256198347108,
+  "macro_f1": 0.6164877320357354,
+  "weighted_f1": 0.6289966052073104,
+  "confusion_matrix": [
+    [
+      339,
+      109
+    ],
+    [
+      176,
+      160
+    ]
+  ],
+  "roc_auc": 0.7013977465986394,
+  "average_precision": 0.6280577032414257,
+  "batch_ms_per_record": 0.19169999985024333,
+  "single_ms_median": 1.7598954727873206,
+  "single_ms_p95": 1.8188166548497975,
+  "artifact_bytes": 408205,
+  "process_rss_mb": 422.671875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

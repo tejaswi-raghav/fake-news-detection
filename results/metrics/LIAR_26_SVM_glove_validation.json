@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_26_SVM_glove",
+  "dataset": "LIAR",
+  "model": "SVM",
+  "representation": "glove",
+  "config": {
+    "model": "SVM",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6408629441624365,
+  "validation_macro_f1": 0.6239741676572998,
+  "train_seconds": 2.1194174999836832
+}

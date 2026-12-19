@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "candidate_prediction_files_recomputed": 84,
+  "transfer_prediction_files_recomputed": 9,
+  "pdf_pages": 14,
+  "slides": 12,
+  "explanation_reconstruction": true,
+  "zip_integrity": true
+}

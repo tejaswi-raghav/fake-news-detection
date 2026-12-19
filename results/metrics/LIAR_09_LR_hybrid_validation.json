@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_09_LR_hybrid",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "hybrid",
+  "config": {
+    "model": "LR",
+    "rep": "hybrid",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.666243654822335,
+  "validation_macro_f1": 0.6594870716354788,
+  "train_seconds": 2.040275749983266
+}

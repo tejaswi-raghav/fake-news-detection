@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_25_LR_glove",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "glove",
+  "config": {
+    "model": "LR",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6357868020304569,
+  "validation_macro_f1": 0.6190857964794794,
+  "train_seconds": 2.169030833058059,
+  "n": 784,
+  "accuracy": 0.6339285714285714,
+  "precision": 0.6150234741784038,
+  "recall": 0.3898809523809524,
+  "f1": 0.4772313296903461,
+  "macro_f1": 0.5977913272593045,
+  "weighted_f1": 0.6150141840548701,
+  "confusion_matrix": [
+    [
+      366,
+      82
+    ],
+    [
+      205,
+      131
+    ]
+  ],
+  "roc_auc": 0.6319754464285714,
+  "average_precision": 0.5672607507827373,
+  "batch_ms_per_record": 0.020798330660909414,
+  "single_ms_median": 0.4471458960324526,
+  "single_ms_p95": 0.5725666647776964,
+  "artifact_bytes": 926563,
+  "process_rss_mb": 364.53125,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

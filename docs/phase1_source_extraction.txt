@@ -1,0 +1,935 @@
+
+--- PAGE 1 ---
+ 
+ 
+ 
+A REPORT 
+ON 
+ 
+FAKE NEWS DETECTION USING NATURAL LANGUAGE 
+PROCESSING 
+ 
+BY 
+ 
+Tejaswi Raghavendra Banda 2024A7PS0173U 
+ 
+ 
+ 
+BITS Pilani, Dubai Campus 
+Dubai International Academic City, Dubai 
+UAE 
+September 2026 
+ 
+
+
+--- PAGE 2 ---
+ 
+Contents 
+Abstract .......................................................................................................................................................1 
+Introduction ................................................................................................................................................2 
+Detailed Literature Review .......................................................................................................................4 
+Table of Papers .........................................................................................................................................11 
+Problem Identification .............................................................................................................................14 
+Final Problem Statements .......................................................................................................................15 
+Project Objectives ....................................................................................................................................16 
+Methodology and Feasibility ...................................................................................................................16 
+Your Original Contributions ..................................................................................................................17 
+References .................................................................................................................................................18 
+Turnitin Report ........................................................................................................................................20 
+ 
+
+--- PAGE 3 ---
+ 
+Abstract: 
+The use of digital and social media has transformed news production, distribution and 
+consumption, and has given rise to the speedy spread of disinformation. In this report, the term 
+fake news denotes false information presented as real. The volume and rapidity of online 
+content make manual checking alone inadequate, so automatic detection techniques, such as 
+Natural Language Processing (NLP) and Machine Learning (ML) , are being developed. The 
+problem's significance is explained in the first part , and the second part reviews 15 papers 
+published during 2021 -2025. The selected  works are published in reputed journals, such as 
+Expert Systems with Applications, Machine Learning with Applications, International Journal 
+of Information Management Data Insights, Multimedia Tools and Applications, SN Computer 
+Science, IEEE Access, Internatio nal Journal of Data Science and Analytics, Complex & 
+Intelligent Systems, Journal of Ambient Intelligence and Humanized Computing, IEEE 
+Transactions on Computational Social Systems. It also includes papers presented at the ACM 
+Web Conference, the IEEE Inte rnational Conference on Computational Intelligence and 
+Communication Networks, papers from a Springer book on Algorithms for Intelligent Systems, 
+the IEEE International Conference on Innovative Data Communication Technologies and 
+Application, and the IEEE International Conference on Advances in Information Technology.. 
+The chronological review traces the movement from feature-based classical ML to CNN-RNN 
+and BERT hybrids, graph neural networks, and methods that incorporate social context. Five 
+gaps appear repeatedly: weak cross -domain generalisation, the computational  demands of 
+transformers, limited interpretability, insufficient coverage of multilingual and low -resource 
+settings, and limited use of social signals alongside text. These gaps lead to three project 
+questions concerning lightweight hybrid models, cross -dataset generalisation, and 
+explainability. Accordingly, the project will build a baseline NLP -ML pipeline, test its 
+robustness across datasets, and add a basic explanation method. The proposed implementation 
+uses the public ISOT, WELFake, and LIAR datasets and evaluates cross-dataset performance, 
+explainability in a classical ML setting, and the trade -off between predictive accuracy and 
+runtime. Together, these elements define the project's problem statement and provide a 
+practical basis for implementation in Python. 
+Introduction: 
+
+--- PAGE 4 ---
+ 
+People increasingly obtain news through Facebook, X, WhatsApp, YouTube, and similar 
+platforms rather than only through traditional media. These services make publication and 
+distribution widely accessible, but they also allow unverified material to circula te without 
+regard to credibility. In this report, "fake news" refers to online information that has been 
+altered or fabricated and presented as true. It covers deliberate disinformation produced for 
+political, financial, or ideological purposes, as well as  misinformation shared unintentionally. 
+The problem becomes especially visible during elections and public-health emergencies, when 
+social platforms carry large volumes of claims that have not been verified. 
+Fake news detection is an important Machine Learning problem because misinformation can 
+cause measurable harm. During the COVID -19 pandemic, false claims about the disease, 
+treatments, and vaccines disrupted public -health communication and sometimes encour aged 
+unsafe behaviour. Fabricated political stories can shape voters' opinions and weaken 
+confidence in democratic institutions and established journalism, while false financial reports 
+can contribute to unusual trading activity. Repeated exposure to unrel iable stories also makes 
+it harder for readers to judge which online sources deserve trust. Human fact-checking cannot 
+review every item at the speed at which content is published, so automated systems are needed 
+to identify suspicious material for further  examination by platforms, journalists, and 
+policymakers. 
+Natural Language Processing is central to this task because the first stage of fake news 
+detection can be framed as text classification, although it is more complex than ordinary spam 
+or sentiment analysis. A detector may need to recognise emotionally exag gerated wording, 
+weak or inconsistent reasoning, a style that does not match the claimed publisher, and factual 
+statements that cannot be assessed without external evidence. NLP converts unstructured 
+articles into numerical features that a Machine Learning  model can process. Common 
+representations include Term Frequency -Inverse Document Frequency (TF -IDF), which 
+records how informative words are within a collection; distributed embeddings such as 
+Word2Vec and GloVe; and contextual representations produced b y transformers such as 
+BERT. Each method captures different aspects of language, and the literature reviewed in 
+Section 3 shows that representation choice materially affects downstream classification 
+performance. 
+Changes in the research methods used for fake news detection demonstrate the continuing 
+relevance of the problem. The accuracy of the supervised NLP classifiers (Naive Bayes, 
+
+--- PAGE 5 ---
+ 
+Support Vector Machines, or Random Forest) was based on handcrafted features or frequency-
+based features using data published around 2021. Such methods were relatively easy to 
+understand and explain, but they were not very effective for capturing semantic relationships 
+and were generally tested only on one dataset; thus, their generalisation ability was not known. 
+The researchers then used Convolutional Neural Networks (CNNs) to recognize local patterns 
+and Long Short-Term Memory (LSTM) networks to represent sequences. . BERT and related 
+transformers subsequently became prominent, while hybrid studies combined transformer 
+representations with lighter classical or ensemble classifiers to balance performance against 
+model size. Recent work also uses Graph Neural Networks ( GNNs) to represent propagation 
+patterns and user interactions, recognising that credibility can depend on how a story spreads 
+as well as on the language it contains. 
+Treating fake news detection as a Machine Learning task exposes several technical constraints. 
+Reliable labels are expensive because judging a claim may require domain expertise or 
+authoritative fact -checking sources, and many public datasets are small, En glish-only, or 
+restricted to a narrow topic. The language and presentation of false stories also change over 
+time, creating domain and concept shift that can reduce the value of an older model. Although 
+transformers often perform well, their training and i nference costs can make real-time use on 
+high-volume platforms impractical. Text -only systems may miss evidence such as publisher 
+credibility and network propagation, yet methods that depend heavily on platform metadata 
+may not transfer to settings where those signals are unavailable. Finally, opaque deep learning 
+predictions raise accountability concerns when a model's output may influence content -
+moderation decisions. 
+These considerations are dealt with systematically in the rest of this report. In Section 3, a 
+detailed and chronological study of fifteen research papers is provided for the literature review 
+that shows the evolution of the field from classical Machine Learning to transformer-based and 
+graph-based approaches. All papers reviewed are summarised in a structured table in section 
+4. Section 5 integrates five research gaps that are identified in the literature. These gaps are 
+turned into three problem statement s and three project goals in sections 6 and 7. Section 8 
+provides a four-point methodology and feasibility plan for implementation of the mini-project, 
+and Section 9 ends with the original contribution of this mini-project in relation to the literature 
+reviewed. 
+Detailed Literature Review: 
+
+--- PAGE 6 ---
+ 
+This section examines fifteen studies of NLP - and Machine -Learning-based fake news 
+detection published from 2021 to 2025. The collection includes ten journal articles and five 
+conference papers indexed through IEEE, Springer, or ACM. Presenting the studies  by 
+publication year makes it possible to follow the transition from classical classifiers and early 
+neural networks to transformers, hybrid architectures, and graph -based methods, while 
+showing how later work responds to limitations identified in earlier studies. 
+1. Meel, P., Vishwakarma, D. K. (2021) - Expert Systems with Applications, 177, 115002 
+(Elsevier): 
+Meel and Vishwakarma (2021) focus on a basic constraint in fake news research: 
+dependable labelled examples are scarce. Their partially supervised Convolutional 
+Neural Network applies temporal ensembling, using averages of the model's earlier 
+predictions o n unlabelled records as soft targets in later epochs. This allows a 
+comparatively small labelled set to guide learning from a much larger unlabelled 
+collection. The combination of embeddings and convolutional feature extraction 
+produces results close to fully supervised baselines while using fewer labels. The study 
+therefore treats limited annotation as a model -design problem rather than an 
+unavoidable fixed constraint. However, performance depends on both the ratio of 
+labelled to unlabelled samples and the quality of the unlabelled pool, and the study does 
+not test topic or domain transfer. For the present project, the paper supports the use of 
+established pre-labelled datasets and establishes data availability as a design constraint. 
+2. Khan, J. Y., Khondaker, M. T. I., Afroz, S., Uddin, G., Iqbal, A. (2021) - Machine 
+Learning with Applications, 4, 100032 (Elsevier): 
+Khan et al. (2021) compare classical methods, neural architectures, and a fine -tuned 
+BERT model under a common benchmarking framework. The tested classifiers include 
+Naive Bayes, Logistic Regression, SVM, and Random Forest; the neural alternatives 
+include CNN and LSTM; and the feature sets include bag-of-words, TF-IDF, and word 
+embeddings. In addition to within-dataset tests, the authors train on one collection and 
+evaluate on datasets drawn from different domains and of different sizes. BERT records 
+the strongest in-domain result, while simpler linear models remain competitive at much 
+lower computational cost. All model families lose accuracy when transferred across 
+datasets. The experiments provide early empirical evidence of the generalisation 
+problem that appears throughout later research. Because the datasets contain English -
+
+--- PAGE 7 ---
+ 
+language material drawn mainly from Western sources, however, the study does not 
+establish cross -lingual robustness. Its cross -dataset design directly supports treating 
+generalisation as a central question in this project. 
+3. Nasir, J. A., Khan, O. S., Varlamis, I. (2021) - International Journal of Information 
+Management Data Insights, 1(1), 100007 (Elsevier): 
+Nasir, Khan, and Varlamis (2021) combine a CNN with an RNN so that the model can 
+learn complementary types of textual evidence. The convolutional stage extracts local 
+n-gram patterns, while the recurrent stage models dependencies over longer portions of 
+an article. Embedded tokens pass through convolutional filters before their feature maps 
+are supplied to the recurrent component. This design is intended to capture both local 
+stylistic signals, such as sensational wording, and broader inconsistencies in a narrative. 
+Across several public datasets, the hybrid performs better than separate CNN and RNN 
+baselines and than several classical methods. The study shows the value of combining 
+architectures, a principle later reused in BERT -based hybrids. Its cross -dataset testing 
+is limited and it does not address interpretability, but it provides an early example of 
+gains from complementary model components. 
+4. Kaliyar, R. K., Goswami, A., Narang, P. (2021) - Multimedia Tools and Applications, 
+80(8), 11765-11788 (Springer) 
+Kaliyar, Goswami, and Narang (2021) introduce FakeBERT, one of the earliest 
+applications of BERT tailored to fake news detection. Rather than using BERT as an 
+off-the-shelf classifier, they combine its contextual embeddings with several parallel 
+one-dimensional convolutional blocks of varying kernel sizes, capturing n -gram-like 
+patterns at multiple granularities before features are concatenated for final 
+classification, addressing plain BERT's tendency to underuse its rich embeddings for 
+longer articles. Ev aluated on a real -world dataset, FakeBERT achieves accuracy 
+notably higher than earlier CNN, LSTM, and classical ML baselines and handles the 
+ambiguous, non-standard language typical of social media well. The main limitation is 
+computational: models of thi s kind are significantly more resource -intensive to train 
+and deploy than the classical or shallow deep learning models of earlier 2021 papers, a 
+trade-off the authors acknowledge but do not resolve. FakeBERT is highly relevant 
+here as it marks the field's  pivot from classical and shallow deep learning toward 
+
+--- PAGE 8 ---
+ 
+transformer-based approaches, a trajectory the 2022 -2024 literature reviewed below 
+continues to build on. 
+5. Meesad, P. (2021) - SN Computer Science, 2(6), 425 (Springer) 
+Meesad (2021) addresses a dimension largely absent elsewhere in this review: 
+applicability beyond English. The paper develops a Thai-language pipeline combining 
+information retrieval, used to gather and rank corroborating or contradicting sources, 
+with NLP -based feature extraction and classical ML classifiers for final veracity 
+prediction. Because Thai is low-resource relative to English in NLP tooling and labelled 
+data, the methodology leans more on retrieval-based cross-referencing and handcrafted 
+linguistic features than on pretrained language models, which were not readily available 
+for Thai at the time. The study reports promising accuracy on a purpose -built Thai 
+dataset, showing that the retrieval -plus-NLP-plus-ML framework established in 
+English-language research can be adapted to other languages with additional 
+engineering effort. Its limitation is a comparatively small, media -landscape-specific 
+dataset that constrains generalisability. This paper is directly relevant because it 
+substantiates a gap discussed later: the limited multilingual and cross-cultural coverage 
+of fake news research, most of which, including the remaining fourteen papers reviewed 
+here, is conducted on English-language datasets. 
+6. Mridha, M. F., Keya, A. J., Hamid, M. A., Monowar, M. M., Rahman, M. S. (2021) 
+- IEEE Access, 9, 156151-156170 
+Mridha, Keya, Hamid, Monowar, and Rahman (2021) survey the neural methods then 
+used for fake news detection. Their IEEE Access review covers CNNs, RNNs, LSTMs, 
+autoencoders, GANs, common datasets, and evaluation measures. Instead of 
+introducing a classifie r, the authors compare the strengths and weaknesses of model 
+families, catalogue datasets such as LIAR and FakeNewsNet, and identify inconsistent 
+train-test splits and incomplete reporting of computational cost. They also list dataset 
+quality, interpretability, and real -time operation as unresolved issues. Because it is a 
+review, the paper does not test the reported claims independently, and its publication 
+date precedes the later BERT hybrids and graph-based models. It nevertheless provides 
+a useful snapshot of the field before those approaches became prominent. 
+7. Raza, S., Ding, C. (2022) - International Journal of Data Science and Analytics, 13, 
+335-362 (Springer) 
+
+--- PAGE 9 ---
+ 
+Raza and Ding (2022) directly address a limitation flagged in the 2021 literature above: 
+the tendency to treat fake news detection as purely content -based while ignoring the 
+social context in which news is shared. Their framework uses a transformer encoder to 
+generate contextual embeddings of the news text, and separately encodes social context 
+signals, including publisher credibility indicators and user-engagement patterns, before 
+fusing both representations for classification. The design responds to the o bservation 
+that content-only models, including FakeBERT and the CNN -RNN hybrid reviewed 
+earlier, can be misled by stylistically well-written fake articles, whereas social context 
+often reveals inconsistencies text alone does not. Evaluated on datasets with both article 
+text and publisher/engagement metadata, the model improves over content -only 
+transformer baselines, particularly for fake news that closely mimics legitimate 
+journalistic style. Its limitation is dependence on social context metadata, which many 
+standard datasets lack and which platforms may restrict access to. This paper is relevant 
+as an important precursor to the graph neural network approach reviewed next, 
+substantiating the gap concerning underuse of social-context signals in purely content-
+based systems. 
+8. Xu, W., Wu, J., Liu, Q., Wu, S., Wang, L. (2022) - Proceedings of the ACM Web 
+Conference 2022 (WWW '22), pp. 2501-2510 
+Xu, Wu, Liu, Wu, and Wang (2022) present an evidence-aware Graph Neural Network 
+at the ACM Web Conference. Their framework represents a claim and several retrieved 
+evidence passages as a graph, allowing the model to consider relationships among 
+multiple pi eces of evidence instead of classifying the claim alone. After retrieving 
+candidate passages, the system encodes the claim and evidence, applies attention over 
+their graph connections, and combines the resulting signals into a prediction. This 
+differs from  the social -context approach of Raza and Ding (2022): it relies on 
+supporting or conflicting evidence rather than propagation data. The method improves 
+on earlier evidence-based baselines when several passages must be considered together. 
+Its performance, however, depends on reliable retrieval and it incurs additional cost for 
+graph construction and attention. The study therefore demonstrates a distinct evidence-
+centred route for adding context to text-based detection. 
+
+--- PAGE 10 ---
+ 
+9. Aljabri, M., Alomari, D. M., Aboulnour, M. (2022) - 2022 14th International 
+Conference on Computational Intelligence and Communication Networks 
+(ICCICN), IEEE, pp. 473-477 
+Aljabri, Alomari, and Aboulnour (2022) evaluate SVM, Naive Bayes, Logistic 
+Regression, and Random Forest with a shared TF -IDF representation. The study, 
+presented at the IEEE International Conference on Computational Intelligence and 
+Communication Networks, deliberately uses inexpensive classical models rather than 
+transformers or graph networks. Random Forest and regularised Logistic Regression 
+provide strong results relative to their simplicity, illustrating that lightweight baselines 
+remain useful when t ransformer-scale computation is unavailable. The experiment is 
+limited to one dataset and does not compare TF -IDF with embedding -based 
+representations. Even so, its results support the use of classical classifiers as the feasible 
+baseline proposed in Section 8. 
+10. Devika, S. P., Pooja, M. R., Arpitha, M. S., Ravi, V. (2022) - Data Intelligence and 
+Cognitive Informatics, Algorithms for Intelligent Systems, Springer, Singapore 
+(2022) 
+Devika, Pooja, Arpitha, and Ravi (2022), published in a Springer Algorithms for 
+Intelligent Systems volume, apply a fine -tuned BERT model specifically to detecting 
+fake news on Twitter, a setting that differs meaningfully from the long -form articles 
+used elsewhere in this review. Twitter posts are short, informal, and contain hashtags, 
+abbreviations, and non -standard grammar, requiring preprocessing and fine -tuning 
+strategies distinct from full -length articles. The pipeline cleans and tokenises tweet -
+length text and fine-tunes BERT on labelled COVID-19-related and general fake news 
+tweets. The fine -tuned model substantially outperforms classical baselines on this 
+short-text task, though absolute performance is somewhat lower than BERT results on 
+longer, linguistically complete articles, reflecting the added difficulty of short, informal 
+text. Its limitation is a topically narrow dataset, heavily focused on COVID -19 
+misinformation, limiting generalisability to other topics and periods. This paper is 
+relevant because it highlights an added dimension of domain shift: models trained on 
+long-form content may not transfer well to short -form social media text, relevant to 
+how the baseline pipeline should be evaluated if extended to such data. 
+
+--- PAGE 11 ---
+ 
+11. Shaik, M. A., et al. (2023) - 2023 International Conference on Innovative Data 
+Communication Technologies and Application (ICIDCA), IEEE, pp. 399-403 
+Shaik et al. (2023) evaluate four classical Machine Learning algorithms with features 
+describing both article content and writing style. Their work, presented at the IEEE 
+International Conference on Innovative Data Communication Technologies and 
+Application, combines lexical, syntactic, stylistic, and frequency -based measures on a 
+common dataset. Adding presentation and style features yields a small but consistent 
+improvement over text -only inputs. The study does not compare its models with 
+contemporary BER T or hybrid systems, and it offers no cross -domain evaluation. 
+Nevertheless, the findings support testing carefully engineered classical features in the 
+baseline described in Section 8. 
+12. Essa, E., Omar, K., Alqahtani, A. (2023) - Complex & Intelligent Systems, 9, 6581 -
+6592 (Springer) 
+Essa, Omar, and Alqahtani (2023) propose a hybrid system combining BERT -
+generated contextual embeddings with a Light Gradient Boosting Machine 
+(LightGBM) classifier, rather than BERT's own neural classification head, on the 
+premise that gradient -boosted tr ee ensembles exploit high -quality embeddings more 
+efficiently while requiring less inference -time computation. Fixed BERT embeddings 
+plus handcrafted linguistic features feed into LightGBM, compared against standalone 
+classifiers and embedding -based altern atives across three real -world datasets. The 
+BERT-LightGBM hybrid matches or exceeds fully fine -tuned BERT accuracy while 
+substantially reducing inference cost, directly addressing the deployment feasibility 
+concern implicit in FakeBERT and other transformer-only approaches reviewed earlier 
+- one of the clearest examples of researchers explicitly responding to the accuracy -
+versus-efficiency trade -off. Its limitation is added engineering complexity from the 
+two-stage pipeline, and efficiency claims benchmarked on specific hardware may not 
+generalise. This paper is directly relevant to the problem statement on lightweight 
+hybrid architectures, providing a concrete precedent for pairing transformer 
+representations with cheaper classical classifiers. 
+13. Verma, P. K., Agrawal, P., Madaan, V., et al. (2023) - Journal of Ambient 
+Intelligence and Humanized Computing, 14, 10617-10629 (Springer) 
+
+--- PAGE 12 ---
+ 
+Verma, Agrawal, Madaan, and colleagues (2023) present MCred, a message credibility 
+framework fusing BERT-based global semantic representations with CNN-based local 
+semantic representations from n -gram features, arguing that detection benefits from 
+modelling both broad contextual meaning and fine -grained local patterns 
+simultaneously. Parallel BERT and CNN branches are concatenated before a final 
+classification layer, evaluated on a widely used Kaggle -derived dataset, where MCred 
+shows a measurable accuracy improvement over prior state-of-the-art models attributed 
+specifically to combining local and global semantics. This echoes the earlier hybrid 
+CNN-RNN work of Nasir et al. (2021) but applies the same complementary -
+representation principle to a transformer -era architecture, suggesting the value of 
+combining local and global views persists across model generations. Its limitation is 
+that the dual-branch architecture roughly doubles representation-learning computation, 
+and evaluation is limited to a single dataset without cross-domain testing. This paper is 
+relevant as further evidence that fusing complementary text representations is a 
+recurring, effective design pattern relevant to future extensions of this project's baseline 
+pipeline. 
+14. Devarajan, G. G., Nagarajan, S. M., Amanullah, S. I., Mary, S. S. A., Bashir, A. K. 
+(2023) - IEEE Transactions on Computational Social Systems 
+Devarajan, Nagarajan, Amanullah, Mary, and Bashir (2023) describe an end -to-end 
+architecture in IEEE Transactions on Computational Social Systems. The system 
+distributes its work across publisher, social -network, edge -computing, and cloud 
+components. These  components support data collection, retrieval, NLP feature 
+extraction, and deep learning classification, while credibility indicators from 
+publishers, users, headlines, and message content serve as model inputs. By dividing 
+computation between edge and cl oud resources, the design targets high -volume 
+operation with low delay. The paper reports strong accuracy and F1 scores on several 
+datasets, although its scalability claims are not independently tested with live, high -
+throughput traffic. The architecture i s broader than the modelling focus of this mini -
+project, but it shows why deployment cost and latency should be considered alongside 
+predictive performance. 
+15. Mahmud, T., et al. (2024) - 2024 International Conference on Advances in 
+Information Technology (ICAIT), IEEE 
+
+--- PAGE 13 ---
+ 
+Mahmud et al. (2024) compare CNN, LSTM, Bidirectional LSTM, ANN, and a CNN-
+Bidirectional LSTM hybrid at the IEEE International Conference on Advances in 
+Information Technology. Every architecture uses the same preprocessing and 
+embedding representation on a common dataset. The hybrid achieves the best result, 
+approximately 98.13% accuracy, because convolutional layers capture local features 
+while bidirectional recurrence models dependencies in both directions. This result is 
+consistent with the architectura l combination used by Nasir et al. (2021) and with 
+MCred's dual representations in 2023. However, the experiment uses only one dataset, 
+so it does not show whether the reported improvement survives a distribution shift. As 
+the newest study in the review, it offers a neural benchmark for later comparison with 
+the classical baseline proposed in Section 8. 
+ 
+Table of Papers: 
+S.no Title Year Authors / Venue ML Technique Summary 
+1 A temporal 
+ensembling based 
+semi-supervised 
+ConvNet for the 
+detection of fake 
+news articles 
+2021 Meel, P., 
+Vishwakarma, D. 
+K. - Expert 
+Systems with 
+Applications, 177, 
+115002 (Elsevier) 
+CNN trained with 
+temporal-
+ensemble targets 
+Learns from unlabelled 
+articles by averaging 
+predictions across training 
+epochs, reducing the amount 
+of labelled data required. 
+2 A benchmark 
+study of Machine 
+Learning models 
+for online fake 
+news detection 
+2021 Khan, J. Y., 
+Khondaker, M. T. 
+I., Afroz, S., 
+Uddin, G., Iqbal, 
+A. - Machine 
+Learning with 
+Applications, 4, 
+100032 (Elsevier) 
+Cross-model 
+benchmark 
+covering 
+classical, neural, 
+and BERT 
+classifiers 
+Tests several model families 
+and text representations on 
+multiple datasets, including 
+transfer between datasets. 
+3 Fake news 
+detection: A 
+hybrid CNN -
+RNN based deep 
+learning approach 
+2021 Nasir, J. A., Khan, 
+O. S., Varlamis, I. - 
+International 
+Journal of 
+Information 
+Management Data 
+Insights, 1(1), 
+100007 (Elsevier) 
+Convolutional 
+and recurrent 
+neural network 
+hybrid 
+Uses convolution to learn 
+local textual patterns and 
+recurrence to capture longer 
+dependencies in an article. 
+
+--- PAGE 14 ---
+ 
+S.no Title Year Authors / Venue ML Technique Summary 
+4 FakeBERT: fake 
+news detection in 
+social media with 
+a BERT -based 
+deep learning 
+approach 
+2021 Kaliyar, R. K., 
+Goswami, A., 
+Narang, P. - 
+Multimedia Tools 
+and Applications, 
+80(8), 11765 -
+11788 (Springer) 
+BERT 
+embeddings 
+followed by 
+parallel 
+convolutional 
+filters 
+Applies different 
+convolution widths to BERT 
+representations before 
+combining the extracted 
+features for classification. 
+5 Thai Fake News 
+Detection Based 
+on Information 
+Retrieval, Natural 
+Language 
+Processing and 
+Machine 
+Learning 
+2021 Meesad, P. - SN 
+Computer Science, 
+2(6), 425 
+(Springer) 
+Retrieval and 
+NLP features 
+with classical 
+classifiers 
+Adapts retrieval -based 
+evidence and engineered 
+language features to Thai, 
+where labelled data and 
+pretrained resources are 
+limited. 
+6 A Comprehensive 
+Review on Fake 
+News Detection 
+With Deep 
+Learning 
+2021 Mridha, M. F., 
+Keya, A. J., 
+Hamid, M. A., 
+Monowar, M. M., 
+Rahman, M. S. - 
+IEEE Access, 9, 
+156151-156170 
+Review of neural 
+architectures, 
+datasets, and 
+evaluation 
+methods 
+Surveys CNN, RNN, LSTM, 
+GAN, and hybrid studies and 
+identifies recurring data, 
+evaluation, and deployment 
+limitations. 
+7 Fake news 
+detection based 
+on news content 
+and social 
+contexts: a 
+transformer-
+based approach 
+2022 Raza, S., Ding, C. - 
+International 
+Journal of Data 
+Science and 
+Analytics, 13, 335-
+362 (Springer) 
+Transformer text 
+representation 
+combined with 
+social metadata 
+Joins article embeddings 
+with publisher and 
+engagement signals to 
+classify stories using both 
+content and social context. 
+8 Evidence-aware 
+Fake News 
+Detection with 
+Graph Neural 
+Networks 
+2022 Xu, W., Wu, J., 
+Liu, Q., Wu, S., 
+Wang, L. - 
+Proceedings of the 
+ACM Web 
+Conference 2022 
+(WWW '22), pp. 
+2501-2510 
+Attention-based 
+graph model 
+linking claims to 
+evidence 
+Represents claims and 
+retrieved passages as a graph 
+so the classifier can weigh 
+supporting and conflicting 
+evidence together. 
+
+--- PAGE 15 ---
+ 
+S.no Title Year Authors / Venue ML Technique Summary 
+9 Fake news 
+detection using 
+Machine 
+Learning models 
+2022 Aljabri, M., 
+Alomari, D. M., 
+Aboulnour, M. - 
+2022 14th 
+International 
+Conference on 
+Computational 
+Intelligence and 
+Communication 
+Networks 
+(ICCICN), IEEE, 
+pp. 473-477 
+Comparison of 
+SVM, Naive 
+Bayes, Random 
+Forest, and 
+Logistic 
+Regression 
+Benchmarks inexpensive 
+classical classifiers on the 
+same dataset to establish a 
+practical baseline. 
+10 BERT 
+Transformer-
+Based Fake News 
+Detection in 
+Twitter Social 
+Media 
+2022 Devika, S. P., 
+Pooja, M. R., 
+Arpitha, M. S., 
+Ravi, V. - Data 
+Intelligence and 
+Cognitive 
+Informatics, 
+Algorithms for 
+Intelligent 
+Systems, Springer, 
+Singapore (2022) 
+BERT fine -tuned 
+for short social -
+media posts 
+Adapts BERT to informal 
+Twitter text, including 
+misinformation related to 
+COVID-19. 
+11 Fake News 
+Detection using 
+NLP 
+2023 Shaik, M. A., et al. 
+- 2023 
+International 
+Conference on 
+Innovative Data 
+Communication 
+Technologies and 
+Application 
+(ICIDCA), IEEE, 
+pp. 399-403 
+Classical 
+classifiers using 
+content and style 
+features 
+Compares several algorithms 
+after extracting frequency, 
+lexical, syntactic, and 
+presentation-related features. 
+12 Fake news 
+detection based 
+on a hybrid BERT 
+and LightGBM 
+models 
+2023 Essa, E., Omar, K., 
+Alqahtani, A. - 
+Complex & 
+Intelligent 
+Systems, 9, 6581 -
+6592 (Springer) 
+LightGBM 
+classification of 
+BERT-derived 
+representations 
+Feeds contextual BERT 
+features to gradient boosting 
+instead of using BERT's 
+neural classification layer. 
+
+--- PAGE 16 ---
+ 
+S.no Title Year Authors / Venue ML Technique Summary 
+13 MCred: multi -
+modal message 
+credibility for 
+fake news 
+detection using 
+BERT and CNN 
+2023 Verma, P. K., 
+Agrawal, P., 
+Madaan, V., et al. - 
+Journal of Ambient 
+Intelligence and 
+Humanized 
+Computing, 14, 
+10617-10629 
+(Springer) 
+Parallel BERT 
+and CNN 
+representations 
+Combines broad contextual 
+meaning from BERT with 
+local n-gram patterns learned 
+by a CNN in the MCred 
+framework. 
+14 AI-assisted deep 
+NLP-based 
+approach for 
+prediction of fake 
+news from social 
+media users 
+2023 Devarajan, G. G., 
+Nagarajan, S. M., 
+Amanullah, S. I., 
+Mary, S. S. A., 
+Bashir, A. K. - 
+IEEE Transactions 
+on Computational 
+Social Systems 
+Layered 
+publisher, 
+network, edge, 
+and cloud 
+architecture 
+Distributes credibility 
+scoring, feature processing, 
+and deep learning 
+classification across four 
+system components. 
+15 Integration of 
+NLP and Deep 
+Learning for 
+Automated Fake 
+News Detection 
+2024 Mahmud, T., et al. 
+- 2024 
+International 
+Conference on 
+Advances in 
+Information 
+Technology 
+(ICAIT), IEEE 
+CNN with 
+bidirectional 
+LSTM 
+Compares several neural 
+networks and finds that the 
+combined convolutional and 
+bidirectional recurrent model 
+performs best. 
+Table 1: Summary of the fifteen reviewed papers (10 journal articles, 5 conference papers), 2021-2024. 
+Problem Identification: 
+From the analysis of the fifteen papers reviewed in Section 3, five recurring gaps are identified 
+that help us draw the problem statements and the objective: 
+1. Weak generalisation across datasets: Khan et al. (2021) show experimentally that 
+accuracy falls when a detector trained on one fake news dataset is applied to another. 
+By contrast, Mahmud et al. (2024) and Devika et al. (2022) report high scores from 
+single-dataset evaluations. Because cross-dataset testing is uncommon in the reviewed 
+literature, many published accuracy figures may overstate performance on unfamiliar 
+publishers, topics, or writing styles. 
+2. High transformer cost relative to deployment limits. FakeBERT (Kaliyar et al., 2021), 
+MCred (Verma et al., 2023), and BERT -LightGBM (Essa et al., 2023) achieve strong 
+predictive results but demand more computation than the classical baselines evaluated 
+by Aljabri et al. (2022) and Shaik et al. (2023). Essa et al. reduce part of this burden by 
+
+--- PAGE 17 ---
+ 
+using LightGBM instead of BERT's neural classification head. Even so, direct 
+comparisons of accuracy and latency across model families remain uncommon. 
+3.  Limited interpretability and explainability of deep learning and transformer -based 
+classifiers. None of the transformer -based or hybrid deep learning papers reviewed, 
+including FakeBERT, MCred, and the BERT -LightGBM hybrid, incorporate 
+explainability techniques to justify individual decisions. Given that detection outcomes 
+can inform content moderation with real consequences, this absence of interpretability, 
+flagged as an open challenge by Mridha et al. (2021), remains largely unaddressed. 
+4.  Scarcity of multilingual and low -resource-language coverage. Of the fifteen papers, 
+only Meesad (2021) addresses a non -English language, building a Thai pipeline that 
+needed extra information -retrieval engineering due to limited pretrained NLP 
+resources. The remaining fourteen, including all BERT-based and hybrid deep learning 
+work, are evaluated exclusively on English datasets. 
+5. Limited use of relational information alongside text. Only Raza and Ding (2022) 
+and Xu et al. (2022) move beyond article text, using social -engagement metadata 
+and evidence graphs, respectively. The other thirteen studies rely on textual 
+features even though propagation patterns or external evidence may help identify 
+polished stories whose writing resembles legitimate journalism. 
+Final Problem Statements: 
+Based on the research gaps discussed above, three problem statements are made: 
+1. How can a lightweight hybrid architecture, combining classical Machine Learning  
+classifiers with NLP -based text representations, be designed and evaluated so that it 
+approaches the accuracy of computationally expensive transformer-based models such 
+as FakeBERT and MCred while remaining feasible to train and run within limited 
+computational resources and a short project timeline? 
+2. How does the classification accuracy of NLP -based fake news detection models 
+degrade when evaluated across multiple independent public datasets rather than a single 
+dataset, and which textual features or preprocessing choices are most responsible for 
+this degradation, extending the cross -domain observations of Khan et al. (2021) to a 
+controlled, project-scale comparison? 
+
+--- PAGE 18 ---
+ 
+3. How can basic explainability techniques, such as feature -importance analysis or local 
+surrogate explanations, be integrated into a classical NLP -based fake news detection 
+pipeline to make individual classification decisions interpretable, addressing the 
+interpretability gap left open across the transformer -based and hybrid deep learning 
+literature reviewed in this report? 
+Project Objectives: 
+The following three objectives translate the problem statements above into concrete, achievable 
+targets for the mini-project: 
+1. To build a baseline fake news detector with classical classifiers, including Logistic 
+Regression, Support Vector Machines, and Random Forest, and compare TF -IDF 
+features with word embeddings. The design will draw on the feature and classifier 
+comparisons reported by Aljabri et al. (2022) and Shaik et al. (2023). 
+2. To measure how well the baseline transfers among public datasets such as ISOT, 
+WELFake, and LIAR. Training and testing across different collections will quantify the 
+loss in accuracy under domain shift and extend the cross -dataset experiments of Khan 
+et al. (2021) at the scale of this project. 
+3. To integrate a basic explainability technique, such as model feature-importance ranking 
+or a local interpretable model -agnostic explanation (LIME) method, into the pipeline 
+so that individual predictions can be inspected and understood, addressing the 
+interpretability gap identified across the reviewed transformer-based literature. 
+Methodology and Feasibility: 
+The following four points describe the planned implementation approach and explain why it is 
+practical and feasible within the scope and timeline of this mini-project. 
+1. Dataset selection and preprocessing with public resources. The project will use the 
+established, pre -labelled ISOT, WELFake, and LIAR datasets, which are freely 
+available and appear in related research, including Khan et al. (2021). Their existing 
+labels and documentation remove the need for manual collection or annotation. Text 
+will be cleaned, tokenised, normalised, and filtered for stop words using standard NLP 
+procedures. Feature construction will begin with TF-IDF and pretrained Word2Vec or 
+GloVe embeddings, following the lightweight comparisons in Aljabri et al. (2022) and 
+the 2025 comparative study found during the literature search. These representations 
+
+--- PAGE 19 ---
+ 
+can be processed on standard hardware and provide a practical reference point for the 
+more complex methods reviewed in Section 3. 
+2. Baseline development in Python and Scikit-learn. Logistic Regression, Support Vector 
+Machine, Random Forest, and Naive Bayes models will be implemented with Scikit -
+learn. NumPy and Pandas will support data preparation, and Matplotlib will be used for 
+exploratory plots. This toolchain satisfies the assessment's Step 4 requirements and is 
+feasible within the available time and computing resources. Aljabri et al. (2022) also 
+show that these classifiers can provide strong baseline performance without the training 
+cost of BERT-scale models. 
+3. Iterative cross -dataset evaluation and explainability integration. Once a baseline is 
+trained on one dataset, the same model will be evaluated on the other datasets without 
+retraining, measuring cross -domain degradation as in Khan et al. (2021). Basic 
+explainability will then be layered onto the best -performing model using feature -
+importance scores or LIME, both computationally lightweight and implementable with 
+existing open -source libraries. This staged approach, baseline, then cross -domain 
+evaluation, then explainability, keeps increments small and testable, realistic given the 
+timeframe, and gives a literature -grounded foundation for future extension toward 
+transformer-based architectures. 
+Original Contributions: 
+The following three contributions are different from the approach of the reviewed literature: 
+1. Systematic cross-dataset benchmarking at classical-ML scale. While Khan et al. (2021) 
+demonstrate cross -dataset degradation within a large benchmark spanning classical, 
+deep learning, and BERT -based models, most subsequent papers reviewed here, 
+including Mahmud et al. (2024) and Devika et al. (2022), report results on a single 
+dataset only. This project's planned evaluation of a classical ML baseline across three 
+independent public datasets (Section 8, Point 4) aims to produce a small, focused, 
+reproducible cross-domain benchmark that directly extends the earlier findings of Khan 
+et al. (2021) rather than assuming generalisation without testing it. 
+2. Explainability integrated into a classical, rather than transformer-only, pipeline. Every 
+explainability-relevant observation in the reviewed literature concerns what such 
+techniques could add to transformer -based or hybrid models such as FakeBERT, 
+MCred, or BERT-LightGBM, none of which actually implement explainability. This 
+
+--- PAGE 20 ---
+ 
+project's plan to integrate feature-importance or LIME-based explanations directly into 
+a lightweight classical pipeline (Section 8, Point 4; Objective 3) applies interpretability 
+where it is cheap to compute and easy for a non-expert reviewer to inspect. 
+3. An explicit accuracy -versus-feasibility evaluation framing. Most reviewed papers, 
+including FakeBERT, MCred, and the CNN-BiLSTM hybrid of Mahmud et al. (2024), 
+report only accuracy and related metrics without discussing computational cost or 
+deployment fea sibility, with Essa et al.'s (2023) hybrid BERT -LightGBM work a 
+notable exception. This project's methodology deliberately treats the accuracy -versus-
+computational-feasibility trade -off as a first -class design constraint from the outset 
+(Section 8), in line with the project's limited compute and time budget. 
+ 
+ 
+ 
+ 
+ 
+References: 
+• Aljabri, M., Alomari, D. M., & Aboulnour, M. (2022). Fake news detection using 
+Machine Learning models. In 2022 14th International Conference on Computational 
+Intelligence and Communication Networks (ICCICN) (pp. 473-477). IEEE. 
+• Devarajan, G. G., Nagarajan, S. M., Amanullah, S. I., Mary, S. S. A., & Bashir, A. K. 
+(2023). AI-assisted deep NLP-based approach for prediction of fake news from social 
+media users. IEEE Transactions on Computational Social Systems. 
+• Devika, S. P., Pooja, M. R., Arpitha, M. S., & Ravi, V. (2022). BERT transformer -
+based fake news detection in Twitter social media. In Data Intelligence and Cognitive 
+Informatics, Algorithms for Intelligent Systems. Springer, Singapore. 
+• Essa, E., Omar, K., & Alqahtani, A. (2023). Fake news detection based on a hybrid 
+BERT and LightGBM model. Complex & Intelligent Systems, 9, 6581-6592. 
+
+--- PAGE 21 ---
+ 
+• Kaliyar, R. K., Goswami, A., & Narang, P. (2021). FakeBERT: Fake news detection in 
+social media with a BERT -based deep learning approach. Multimedia Tools and 
+Applications, 80(8), 11765-11788. 
+• Khan, J. Y., Khondaker, M. T. I., Afroz, S., Uddin, G., & Iqbal, A. (2021). A benchmark 
+study of Machine Learning models for online fake news detection. Machine Learning 
+with Applications, 4, 100032. 
+• Mahmud, T., et al. (2024). Integration of NLP and deep learning for automated fake 
+news detection. In 2024 International Conference on Advances in Information 
+Technology (ICAIT). IEEE. 
+• Meel, P., & Vishwakarma, D. K. (2021). A temporal ensembling -based semi -
+supervised ConvNet for the detection of fake news articles. Expert Systems with 
+Applications, 177, 115002. 
+• Meesad, P. (2021). Thai fake news detection based on information retrieval, natural 
+language processing and Machine Learning. SN Computer Science, 2(6), 425. 
+• Mridha, M. F., Keya, A. J., Hamid, M. A., Monowar, M. M., & Rahman, M. S. (2021). 
+A comprehensive review on fake news detection with deep learning. IEEE Access, 9, 
+156151-156170. 
+• Nasir, J. A., Khan, O. S., & Varlamis, I. (2021). Fake news detection: A hybrid CNN -
+RNN-based deep learning approach. International Journal of Information Management 
+Data Insights, 1(1), 100007. 
+• Raza, S., & Ding, C. (2022). Fake news detection based on news content and social 
+contexts: A transformer -based approach. International Journal of Data Science and 
+Analytics, 13, 335-362. 
+• Shaik, M. A., et al. (2023). Fake news detection using NLP. In 2023 International 
+Conference on Innovative Data Communication Technologies and Application 
+(ICIDCA) (pp. 399-403). IEEE. 
+• Verma, P. K., Agrawal, P., Madaan, V., et al. (2023). MCred: Multi -modal message 
+credibility for fake news detection using BERT and CNN. Journal of Ambient 
+Intelligence and Humanized Computing, 14, 10617-10629. 
+
+--- PAGE 22 ---
+ 
+• Xu, W., Wu, J., Liu, Q., Wu, S., & Wang, L. (2022). Evidence -aware fake news 
+detection with graph neural networks. In Proceedings of the ACM Web Conference 
+2022 (WWW '22) (pp. 2501-2510). ACM. 
+ 
+
+--- PAGE 23 ---
+ 
+Turnitin Report: 
+Paste the Turnitin report. 

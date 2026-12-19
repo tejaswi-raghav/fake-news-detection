@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_03_RF_word",
+  "dataset": "LIAR",
+  "model": "RF",
+  "representation": "word",
+  "config": {
+    "model": "RF",
+    "rep": "word",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.631979695431472,
+  "validation_macro_f1": 0.5805186795112782,
+  "train_seconds": 0.48782787495292723,
+  "n": 784,
+  "accuracy": 0.6084183673469388,
+  "precision": 0.6260869565217392,
+  "recall": 0.21428571428571427,
+  "f1": 0.31929046563192903,
+  "macro_f1": 0.5222235676413898,
+  "weighted_f1": 0.5512140107855984,
+  "confusion_matrix": [
+    [
+      405,
+      43
+    ],
+    [
+      264,
+      72
+    ]
+  ],
+  "roc_auc": 0.678803943452381,
+  "average_precision": 0.592850815014722,
+  "batch_ms_per_record": 0.15967790968716145,
+  "single_ms_median": 14.117083512246609,
+  "single_ms_p95": 14.675054757390171,
+  "artifact_bytes": 556968,
+  "process_rss_mb": 427.59375,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

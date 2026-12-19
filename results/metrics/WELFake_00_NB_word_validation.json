@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_00_NB_word",
+  "dataset": "WELFake",
+  "model": "NB",
+  "representation": "word",
+  "config": {
+    "model": "NB",
+    "rep": "word",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8933333333333333,
+  "validation_macro_f1": 0.8933285923818837,
+  "train_seconds": 3.520029833074659
+}

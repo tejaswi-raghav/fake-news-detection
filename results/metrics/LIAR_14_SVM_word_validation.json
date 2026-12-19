@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_14_SVM_word",
+  "dataset": "LIAR",
+  "model": "SVM",
+  "representation": "word",
+  "config": {
+    "model": "SVM",
+    "rep": "word",
+    "C": 10.0
+  },
+  "validation_accuracy": 0.616751269035533,
+  "validation_macro_f1": 0.6143639604602171,
+  "train_seconds": 0.3650922919623554
+}

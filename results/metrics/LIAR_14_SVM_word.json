@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_14_SVM_word",
+  "dataset": "LIAR",
+  "model": "SVM",
+  "representation": "word",
+  "config": {
+    "model": "SVM",
+    "rep": "word",
+    "C": 10.0
+  },
+  "validation_accuracy": 0.616751269035533,
+  "validation_macro_f1": 0.6143639604602171,
+  "train_seconds": 0.3650922919623554,
+  "n": 784,
+  "accuracy": 0.5943877551020408,
+  "precision": 0.5269461077844312,
+  "recall": 0.5238095238095238,
+  "f1": 0.5253731343283582,
+  "macro_f1": 0.5856264335338895,
+  "weighted_f1": 0.5942340477061083,
+  "confusion_matrix": [
+    [
+      290,
+      158
+    ],
+    [
+      160,
+      176
+    ]
+  ],
+  "roc_auc": 0.6321149553571429,
+  "average_precision": 0.5648429763933714,
+  "batch_ms_per_record": 0.025545409880578518,
+  "single_ms_median": 0.6877079140394926,
+  "single_ms_p95": 0.7268482935614884,
+  "artifact_bytes": 217167,
+  "process_rss_mb": 422.828125,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

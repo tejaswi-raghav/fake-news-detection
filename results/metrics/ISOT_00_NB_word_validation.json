@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_00_NB_word",
+  "dataset": "ISOT",
+  "model": "NB",
+  "representation": "word",
+  "config": {
+    "model": "NB",
+    "rep": "word",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9566666666666667,
+  "validation_macro_f1": 0.9566647406551403,
+  "train_seconds": 2.499682707944885
+}

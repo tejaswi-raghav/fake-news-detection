@@ -1,0 +1,42 @@
+{
+  "run": "WELFake_12_SVM_word",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "word",
+  "config": {
+    "model": "SVM",
+    "rep": "word",
+    "C": 0.1
+  },
+  "validation_accuracy": 0.93,
+  "validation_macro_f1": 0.9299875533428166,
+  "train_seconds": 3.6109445421025157,
+  "n": 600,
+  "accuracy": 0.9366666666666666,
+  "precision": 0.9253246753246753,
+  "recall": 0.95,
+  "f1": 0.9375,
+  "macro_f1": 0.9366554054054055,
+  "weighted_f1": 0.9366554054054056,
+  "confusion_matrix": [
+    [
+      277,
+      23
+    ],
+    [
+      15,
+      285
+    ]
+  ],
+  "roc_auc": 0.9866222222222223,
+  "average_precision": 0.9865007662820244,
+  "batch_ms_per_record": 0.5694070807658136,
+  "single_ms_median": 1.1002914980053902,
+  "single_ms_p95": 2.3017732193693528,
+  "artifact_bytes": 225296,
+  "process_rss_mb": 433.796875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

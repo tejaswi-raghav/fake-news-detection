@@ -1,0 +1,162 @@
+{
+  "selection": "maximum validation macro-F1, then accuracy, then smaller index. Test never used to select. Fits on train only; no refit after validation.",
+  "configs": [
+    {
+      "model": "NB",
+      "rep": "word",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0
+    },
+    {
+      "model": "SVM",
+      "rep": "word",
+      "C": 1.0
+    },
+    {
+      "model": "RF",
+      "rep": "word",
+      "C": 1.0
+    },
+    {
+      "model": "NB",
+      "rep": "char",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "char",
+      "C": 1.0
+    },
+    {
+      "model": "SVM",
+      "rep": "char",
+      "C": 1.0
+    },
+    {
+      "model": "RF",
+      "rep": "char",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "word_char",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "hybrid",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "style",
+      "C": 1.0
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 0.1
+    },
+    {
+      "model": "SVM",
+      "rep": "word",
+      "C": 0.1
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 10.0
+    },
+    {
+      "model": "SVM",
+      "rep": "word",
+      "C": 10.0
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "lowercase": false
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "stop": true
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "lemma": true
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "title": false
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "unigram": true
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "max_features": 6000,
+      "min_df": 3,
+      "max_df": 0.95,
+      "sublinear_tf": false
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    {
+      "model": "LR",
+      "rep": "word",
+      "C": 1.0,
+      "max_iter": 2000
+    },
+    {
+      "model": "RF",
+      "rep": "word",
+      "n_estimators": 40,
+      "max_depth": 15,
+      "min_samples_leaf": 4
+    },
+    {
+      "model": "RF",
+      "rep": "word",
+      "n_estimators": 120,
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    {
+      "model": "LR",
+      "rep": "glove",
+      "C": 1.0
+    },
+    {
+      "model": "SVM",
+      "rep": "glove",
+      "C": 1.0
+    },
+    {
+      "model": "RF",
+      "rep": "glove",
+      "C": 1.0
+    }
+  ],
+  "mode": "quick",
+  "seed": 173
+}

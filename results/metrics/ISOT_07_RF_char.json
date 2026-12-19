@@ -1,0 +1,42 @@
+{
+  "run": "ISOT_07_RF_char",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "char",
+  "config": {
+    "model": "RF",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9983333333333333,
+  "validation_macro_f1": 0.9983333287036908,
+  "train_seconds": 15.533799667144194,
+  "n": 600,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "confusion_matrix": [
+    [
+      300,
+      0
+    ],
+    [
+      0,
+      300
+    ]
+  ],
+  "roc_auc": 1.0,
+  "average_precision": 1.0,
+  "batch_ms_per_record": 2.8917429107241333,
+  "single_ms_median": 14.82658355962485,
+  "single_ms_p95": 15.469114284496754,
+  "artifact_bytes": 219494,
+  "process_rss_mb": 128.578125,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": true
+}

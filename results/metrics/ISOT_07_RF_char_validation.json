@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_07_RF_char",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "char",
+  "config": {
+    "model": "RF",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9983333333333333,
+  "validation_macro_f1": 0.9983333287036908,
+  "train_seconds": 15.533799667144194
+}

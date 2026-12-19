@@ -1,0 +1,279 @@
+PAGE 1
+
+Explainable and Lightweight Fake News Detection Using NLP
+
+A Cross-Dataset Evaluation of Machine Learning Models
+
+Tejaswi Raghavendra BandaStudent ID: 2024A7PS0173UBITS Pilani, Dubai CampusConcept Integration Assessment 2: Model Design and Implementation18 November 2026
+
+Abstract
+
+Text classifiers can achieve strong results on curated news collections while failing to generalize to unfamiliar text. This study implements the classical machine-learning programme proposed in Phase 1 and examines predictive quality, transfer, and interpretability under a reproducible CPU protocol. Genuine ISOT and WELFake article records are sampled for a reduced-scope benchmark, while LIAR retains its official partitions after a conservative binary-label restriction. Word and character TF-IDF, pooled pretrained GloVe vectors, and a hybrid of lexical and stylistic features feed Naive Bayes, logistic regression, linear support vector machines, and random forests where compatible. Hyperparameters and representations are selected using source validation macro-F1. The selected ISOT model achieves 100.00% test accuracy and 1.0000 macro-F1; the selected WELFake model achieves 97.83% and 0.9783. LIAR reaches 64.41% and 0.6393 under the restricted task. Frozen ISOT transfer reaches 79.86% accuracy on 561 overlap-filtered WELFake articles. A Reuters-deletion diagnostic flips one selected ISOT prediction as its fake-class score rises from 0.000 to 0.775; exact linear contributions provide a complementary explanation. The experiments support a practical, inspectable baseline, but shared article origins, uncertain source labels, and the difference between statements and articles constrain external validity. These models estimate dataset-label patterns and do not independently establish factual truth. The study reports measured computational costs without claiming superiority to an unmeasured transformer baseline.
+
+1. Introduction
+
+The Phase 1 project proposed a feasible fake-news text classifier rather than a retrieval or evidence-verification system. This distinction determines the scope of Phase 2: the target is a dataset label, and an apparently convincing prediction can still be factually wrong. A high score on a random article split may reflect publisher language or collection procedures rather than reasoning about a claim.
+
+Three measurable objectives guide the study: compare predictive accuracy and computational cost among lightweight models; quantify accuracy and macro-F1 change when a frozen model crosses datasets; and explain global and individual linear decisions. The contribution is a reproducible project-scale evaluation with explicit overlap controls and limitations, building on earlier benchmarking and hybrid research [1]-[15].
+
+PAGE 2
+
+2. Literature survey and Phase 1 continuity
+
+All fifteen Phase 1 studies were searched using publisher pages, author manuscripts, institutional records, and DOI metadata. Accessible full text or methods were inspected where available; several subscription and IEEE records exposed only metadata or abstracts. Table 1 preserves the complete study set. The accompanying literature matrix records dataset, representation, architecture, metrics, cost reporting, limitations, access status, and traceable URLs for every entry.
+
+Table 1. The fifteen Phase 1 studies, with evidence restricted to inspected material. The detailed audit accompanies the code.
+
+Classical baselines [2] offer bounded lexical modeling; CNN-RNN [3] combines local and sequential evidence; contextual hybrids [4], [12], [13] introduce richer representations; evidence graphs [8] require retrieved support. Their differing corpora and protocols prevent a matched efficiency ranking. This motivates a controlled lightweight benchmark rather than a novelty claim. The audit changes interpretation without changing the objectives. Khan et al. [2] describe separate within-dataset splits in the inspected protocol, so Phase 1 attribution of explicit train-on-one/test-on-another transfer is unsupported. Nasir et al. [3] explicitly mention generalization experiments. MCred [13] evaluates multiple collections, contrary to the original single-dataset summary. Shaik et al. [11] ends on page 405; Mahmud et al. [15] is an ICICI contribution. Online and issue dates are distinguished for [10] and [14]. No external accuracy is used as a matched leaderboard or speed comparison.
+
+PAGE 3
+
+3. Datasets and label semantics
+
+Table 2 and Figure 3 summarize observed counts. ISOT consists of article title/body records from Reuters and outlets identified as unreliable. Its True.csv and Fake.csv files supply source labels, not independently rechecked truth assessments [19]. WELFake combines existing news collections and includes Reuters material [17], so the two article datasets cannot be presumed independent. LIAR [16] contains short fact-checked political statements and metadata. Only statement text enters this classifier; speaker identity and truthfulness-history counts are excluded.
+
+Table 2. Observed loader and cleaning counts. Article datasets use the configured quick-mode cap; LIAR retains available official split records after filtering.
+
+Figure 3. Genuine record class counts by dataset after the implemented cleaning and sampling protocol.
+
+3.1 Binary harmonization and its limits
+
+The unified positive class is 1, interpreted as the dataset fake-pattern label; class 0 is the corresponding real-pattern label. ISOT uses the originating CSV file. LIAR maps pants-fire and false to 1, and mostly-true and true to 0. Barely-true and half-true are excluded because their boundary is ambiguous for a binary comparison. This restriction changes LIAR prevalence and difficulty and must not be compared with a six-class score.
+
+WELFake polarity is established in the recorded label audit by matching article bodies against the known ISOT file labels. The Zenodo description states 0=fake and 1=real, but downloaded-file behavior must take precedence when that statement conflicts with exact record matches. In the downloaded files, 38,030 exact article matches of at least twenty words agree completely with raw 0=real and 1=fake, and none agree with the reversed prose mapping. The implemented mapping and agreement counts are retained in the audit. No label polarity is inferred from a desired model score.
+
+All download URLs, file sizes and cryptographic hashes are recorded. Raw news text and the large pretrained vector archive are excluded from the submission ZIP because public availability does not itself establish unrestricted redistribution rights.
+
+PAGE 4
+
+3.2 Preprocessing and leakage safeguards
+
+Figure 2 tracks the preparation workflow. Cleaning applies Unicode normalization and canonical word extraction for identity checks. Missing bodies become empty strings and records below five canonical words are removed. Titles may be empty. Invalid labels are excluded. Exact canonical body duplicates are removed, and conflicting-label exact groups are discarded. A connected-component audit then groups shared first-40-word body prefixes or canonical titles of at least five words and retains one representative per component. Conflicting groups are discarded.
+
+Figure 2. Implemented preparation and training workflow. Learned transformations see source training records only.
+
+The title/prefix rule is a conservative and reproducible near-duplicate heuristic, not a comprehensive semantic similarity detector. It can remove articles that share boilerplate, and it can miss edited copies or paraphrases. This trade-off is preferable to an undocumented claim that the data are contamination-free. Original row identifiers and the final dataset/split/label assignments remain in split_manifest.csv.
+
+After cleaning, quick mode samples an equal number per class from each article dataset with seed 173. The article split is stratified 70% training, 15% validation, and 15% test. LIAR uses official train, validation, and test assignments after filtering and duplicate control. Learned vocabulary, document frequencies, maximum-absolute scaling, and model parameters fit on training only.
+
+3.3 Transfer audit
+
+For each source-target pair, the target test set is audited against source development text before inference. Matching exact bodies and conservative title/prefix keys are excluded and counted. Surviving targets also receive a nearest-neighbor audit using hashed word-trigram cosine similarity of at least 0.92 followed by true trigram Jaccard similarity of at least 0.80. Models do not retrain or tune on target labels. This creates a pair-specific evaluation population: a matrix cell may have a different denominator from another cell. Reported differences combine task shift with those population differences.
+
+Lowercasing, stopword filtering with preserved negations, noun lemmatization, word n-gram choice, and title inclusion are controlled experiments rather than universal cleaning rules. Preserving punctuation and case in the source text also permits stylistic and case-sensitive ablations. The canonical identity text is distinct from the model input.
+
+PAGE 5
+
+4. Proposed methodology and system architecture
+
+Figure 1. Actual research architecture. Feature families feed compatible classical classifiers; validation selection precedes frozen final and transfer evaluation.
+
+4.1 Text representations
+
+Figure 1 summarizes the architecture. Word TF-IDF uses unigram/bigram features; character TF-IDF uses character 3-5-grams. Each branch has a bounded vocabulary and float32 sparse output. Smoothed inverse document frequency and L2 document normalization follow the recorded scikit-learn vectorizer configuration. Sublinear term frequency reduces the influence of repeated tokens. The study also compares a unigram alternative and a constrained vocabulary/document-frequency configuration.
+
+Pretrained GloVe Twitter vectors [18] contain 25 coordinates per token. The embedding transformer retains vectors for tokens observed in source training text, averages known token occurrences for each document, and emits a zero vector when none are known. Consequently, unseen target tokens cannot gain vectors through target inspection. Mean pooling loses word order, negation scope, and fine-grained claim structure. Signed GloVe coordinates are incompatible with Multinomial Naive Bayes and are used only with compatible classifiers.
+
+4.2 Hybrid and classifiers
+
+The experimental hybrid concatenates word TF-IDF, character TF-IDF and five interpretable style measures: word count, mean word length, lexical diversity, punctuation ratio and uppercase ratio. Training-fitted maximum-absolute scaling controls style magnitude. Logistic regression regularizes the combined representation. Word-only, word-plus-character and style-only variants test the contribution of each branch.
+
+Naive Bayes models nonnegative feature likelihoods; logistic regression uses a penalized linear decision function; linear SVM optimizes a margin objective; random forest aggregates bounded decision trees. The hybrid is a candidate, not a predetermined winner. Prediction loads the same serialized preprocessing pipeline used during evaluation.
+
+PAGE 6
+
+5. Algorithms and mathematical definitions
+
+Algorithm 1. Prepare and split each dataset
+
+Input: source files, schema, positive-label convention, seed, mode.1. Validate body/title fields and map admissible labels.2. Remove empty/short bodies, invalid labels and conflicting exact groups.3. Build body, title and prefix identity keys; resolve connected groups.4. Retain one representative from each admissible group.5. In quick mode, sample the configured balanced article cap.6. Preserve LIAR official assignments; otherwise make stratified 70/15/15 splits.7. Save row identifiers, cleaning counts, file hashes and split assignments.
+
+Algorithm 2. Train and select without test feedback
+
+Input: source train T, validation V, frozen candidate configurations C.1. For each c in C, construct a fresh feature-estimator Pipeline.2. Fit all learned transformations and the classifier on T only.3. Predict V and record validation macro-F1 and accuracy.4. Select the maximum validation macro-F1, breaking ties by validation accuracy and deterministic configuration order.5. Freeze the selected identity before final test evaluation.6. Evaluate fixed candidates once on held-out test text; serialize predictions and timing evidence. Do not use these test results to change selection.
+
+Algorithm 3. Frozen cross-dataset evaluation
+
+Input: selected source model, source development keys, target official/held-out test.1. Remove target test records matching source exact/title/prefix keys.2. Filter surviving targets by hashed trigram cosine and verified Jaccard near-matches; then apply the source-fitted feature pipeline without target training.3. Record denominator, predictions, confusion counts, accuracy and macro-F1.4. Subtract target score from the source in-domain score.5. Mark statement/article transfers exploratory and record residual overlap risk.
+
+Algorithm 4. Exact linear explanation
+
+Transform a selected document into feature vector x. Extract signed coefficient w and intercept b. Rank global coefficients by sign and magnitude. For a local prediction, rank the active contributions cj = xjwj. Verify that b plus the sum of all contributions reconstructs the decision score. Show a readable subset while retaining the complete numerical decomposition. These transformed-feature contributions replace a sampled local surrogate and do not require LIME. If the selected pipeline is a forest, also rank impurity-based feature importances and measure local complete-pipeline word-deletion score changes. Forest deletion effects are nonadditive and its class scores are uncalibrated.
+
+Metrics
+
+For positive class 1, precision = TP/(TP+FP), recall = TP/(TP+FN), and F1 = 2PR/(P+R). Macro-F1 averages the two class F1 values equally; weighted-F1 weights them by support. Accuracy is the proportion correct. Zero-division behavior is explicitly controlled in scoring. ROC-AUC uses a continuous decision score rather than hard labels. Average precision summarizes positive-class ranking.
+
+The accuracy degradation is A(source test) - A(target test). The same definition applies to macro-F1. A negative difference denotes an increase on the evaluated target population, not proof of general robustness. No paired significance claim follows from comparing independent target datasets.
+
+PAGE 7
+
+6. Experimental setup and reproducibility
+
+The recorded experiment contains 84 fitted and finally evaluated candidate pipelines across three datasets. It is a reduced-scope quick-mode study, not a full-corpus benchmark. Table 3 reports the exact retained partitions. The immutable candidate configuration list, validation JSON records, final predictions, preprocessing audit and model-selection record permit reconstruction of the analysis.
+
+Table 3. Actual disjoint record counts used by the recorded experiment.
+
+The environment reports Python 3.13.5, platform macOS-26.5.2-arm64-arm-64bit-Mach-O, machine arm64 and 8 logical CPUs. All candidates run on the same machine. Relevant software versions are numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1, matplotlib 3.11.2, joblib 1.6.0, psutil 7.2.2, nltk 3.10.4.
+
+6.1 Candidate search and regularization
+
+The finite, prespecified search covers four learners with word and character features, hybrid ablations, pooled GloVe with compatible estimators, logistic and SVM C values 0.1, 1 and 10, and preprocessing choices. The implementation enumerates an explicit source-validation grid, rather than using GridSearchCV or claiming cross-validation. This preserves a separate validation partition and per-candidate fit-time and artifact records at project scale. Random forest resource limits and variants, class weighting, vectorizer limits and maximum iterations are preserved in frozen_search.json and each serialized configuration.
+
+Small C imposes stronger linear regularization and may underfit; large C permits a closer fit and may increase variance. Forest depth and leaf size similarly constrain complexity. Training a richer word-plus-character representation expands the vocabulary and memory footprint, so small validation improvements must be weighed against cost. Validation remains a noisy estimate because this study uses one seed and one partition per article dataset.
+
+6.2 Measurement conditions
+
+Training duration measures the feature fit and estimator fit. Serialized artifact size includes the original candidate pipeline file; a separately reserialized selected copy may differ in bytes. Inference timing includes transformation and prediction, with warm-up followed by repeated batch and single-record calls. Batch milliseconds per record represents amortized throughput; the single-record median and p95 represent observed local timings rather than a service-level guarantee. Hardware load, Python overhead and caching can affect these measurements.
+
+The process resident-set-size snapshot is approximate memory evidence and includes allocations from previous candidates in the same process. It is not a peak or an isolated incremental model footprint. No GPU or transformer benchmark is measured. Software installation and artifact-build logs are retained separately from research predictions. The supplied quick and full modes share the protocol, but full mode has not been run and its outcomes are unknown.
+
+PAGE 8
+
+7. Results and discussion
+
+7.1 Validation-selected in-domain performance
+
+Table 4. One model per dataset chosen entirely by source validation macro-F1. Test results did not choose these identities.
+
+Figure 4. Recorded classical classifier comparison. Each plotted value comes from the experiment output; representation and dataset are identified in the figure.
+
+Table 4 and Figure 4 report fixed-model results: ISOT: RF/char, accuracy 100.00%, macro-F1 1.0000; WELFake: SVM/char, accuracy 97.83%, macro-F1 0.9783; LIAR: LR/word, accuracy 64.41%, macro-F1 0.6393. These results describe agreement with collection labels under the stated cleaning and split decisions. They cannot establish article veracity, production readiness, or parity with a transformer.
+
+The article datasets contain longer and more source-specific text than LIAR. A simple lexical classifier can exploit regularities over many tokens, while a short political statement may require event context, numerical evidence or external knowledge. Consequently, a lower LIAR score does not by itself identify an implementation defect, nor does a higher article score demonstrate deeper semantic reasoning.
+
+7.2 What the benchmark establishes
+
+The benchmark records accuracy, positive precision/recall/F1, macro and weighted F1, confusion matrices, ROC-AUC, average precision, fit duration, latency and artifact size for every completed candidate. The complete table remains machine-readable rather than crowding every field into the article. Precision and recall must be interpreted jointly: a model that aggressively assigns the fake-pattern class may improve recall while increasing false accusations.
+
+All final tests describe a frozen search; test scores never reselect the model. The conditional ISOT 95% exact binomial accuracy interval is 99.39% to 100.00%; shared sources can violate the independent-trial assumption. The source-training-majority LIAR baseline achieves 57.14% accuracy and 0.3636 macro-F1, below the selected model. Repeated-seed uncertainty remains unmeasured.
+
+PAGE 9
+
+7.3 Cross-dataset generalization
+
+Figure 6. Transfer of frozen source-selected models to overlap-filtered target tests. Diagonal cells are in-domain references; statement/article transfer is exploratory.
+
+Table 5. Recorded transfer cells and pair-specific denominators. Drops compare each source in-domain accuracy with the corresponding target accuracy.
+
+Figure 6 and Table 5 diagnose transfer without establishing independent provenance. The WELFake record explicitly describes a merged dataset containing Reuters and other existing collections [17]. Removing matching text reduces direct contamination, while common publisher language and collection choices can remain. A high surviving transfer score should therefore be reported as performance on an overlap-filtered related corpus.
+
+LIAR transfer changes document length, labeling procedure and the object being classified. The restricted labels make a binary stress test possible, but the article/statement cells remain exploratory and non-equivalent to the article task. They are not pooled into a universal accuracy. Differences can arise from vocabulary, class prevalence, topical focus and the changed denominator after overlap removal.
+
+The full transfer audit distinguishes exact and near-key removals. It cannot rule out paraphrase overlap, shared source ancestry or time-dependent correlations. Target labels are used for measurement after inference and do not choose vocabulary, parameters or decision thresholds. Negative transfer outcomes are retained without changing the trained model.
+
+PAGE 10
+
+7.4 Computational cost and error counts
+
+Table 6. Same-machine costs of the source-validation winners, using the original candidate artifact files. Fit time includes feature learning; amortized batch latency and single-record median have different interpretations.
+
+Figure 7. Recorded accuracy versus inference cost. Each point is an evaluated candidate under the same local measurement protocol.
+
+Figure 5. Held-out confusion matrix for the designated selected model. Class 1 denotes fake-pattern labels and class 0 denotes real-pattern labels.
+
+Table 6 and Figures 5 and 7 summarize measured cost and errors. Efficiency is conditional on the recorded text lengths and batch size. Character features may offer lexical resilience while creating larger sparse representations. Forests and linear methods have different fit and prediction profiles; artifact size helps quantify the deployment trade-off without treating accuracy as the only endpoint. GloVe mean pooling compresses every document to 25 dimensions but sacrifices detailed lexical evidence.
+
+A false positive assigns a fake-pattern label to a dataset-real example; it should trigger review rather than content removal. A false negative misses a dataset-fake example. Neither error category proves or disproves factual truth, because the benchmark itself uses source-dependent and sometimes uncertain labels.
+
+PAGE 11
+
+7.5 Global and local explanation case study
+
+Figure 8. Highest-magnitude signed coefficients for the best validation-eligible linear model. Its identity and whether it is the overall winner are recorded in explanations.json. Positive contributions favor the fake-pattern decision score.
+
+Figure 9. Actual selected ISOT Random Forest: complete-pipeline score changes after deleting a word from a recorded held-out article. These uncalibrated score changes are nonadditive.
+
+Figure 8 explains the best validation-eligible linear comparator, not the selected ISOT Random Forest. Coefficients describe vocabulary associations conditional on IDF and regularization. The selected forest has separate unsigned impurity-based feature importance in the supporting figures; those importances can favor frequent or correlated features and do not establish causal relevance.
+
+Figure 9 explains the selected forest by deleting words and rerunning its complete pipeline. Removing all Reuters occurrences from genuine real-labeled article ISOT:True:10496 changes its fake-class score from 0.000 to 0.775 and flips its label. This publisher-marker sensitivity is a diagnostic, not a new unmodified held-out error or causal evidence. Deletion deltas are nonadditive.
+
+For the linear comparator, exact feature contributions substitute for LIME. Their full sum plus the intercept reconstructs the decision margin; the displayed subset need not. Correct and FP/FN cases are recorded where observed. Margins and forest scores are uncalibrated.
+
+PAGE 12
+
+7.6 Representation, ablation and sensitivity analysis
+
+Figure 10. Recorded feature ablation results. Word-only, word-plus-character, hybrid and style-only variants isolate contributions under the same source split.
+
+Figure 10 asks whether style adds useful validation evidence beyond word and character features. A style-only model is a diagnostic of dataset separability rather than a fact-verification baseline. Word count or capitalization may distinguish collection procedures, article genre or publisher formatting. Even an observed hybrid improvement would not show that stylistic cues identify false claims.
+
+Preprocessing effects
+
+The frozen experiments compare default lowercasing against case-sensitive features, standard word n-grams against unigrams, stopword filtering with preserved negations, WordNet noun lemmatization, and title inclusion against body-only input. These contrasts change one intended preprocessing option at a time for the logistic word baseline. Lemmatization lowercases tokens, so its effect combines morphological normalization with that implementation choice and is not a language-independent conclusion.
+
+A constrained vectorizer experiment changes vocabulary size, minimum/maximum document frequency and sublinear TF together. It is a resource configuration comparison; it cannot isolate the individual causal effect of each setting. The complete configuration record makes this distinction explicit. The default title-plus-body input can duplicate an opening headline, while body-only input can reduce that shortcut at the cost of useful context.
+
+Regularization and bias-variance interpretation
+
+C sensitivity compares stronger and weaker penalties under identical source partitions. The study records observed validation performance rather than assuming monotonically better accuracy with greater complexity. Larger feature spaces and flexible forests can fit collection-specific patterns; stronger regularization and bounded tree depth can reduce variance but may underfit. A single train/validation split is insufficient to estimate the full bias-variance decomposition.
+
+Macro-F1 gives equal weight to both classes, while weighted-F1 can be dominated by prevalence. Balanced article sampling simplifies comparison but changes the deployment prior. Class weighting is therefore an explicit candidate rather than an automatic improvement. Model choice follows validation evidence, while transfer remains a separate held-out robustness measurement.
+
+PAGE 13
+
+8. Limitations
+
+Dataset construction and labels. ISOT labels partly reflect source identity. WELFake merges earlier collections and has a documented description/label ambiguity that requires the recorded corroboration audit. LIAR uses fact-check ratings for short statements, with ambiguous categories deliberately excluded. None supplies a universal operational definition of fake news.
+
+Contamination and generalization. Exact/title/prefix filtering is transparent but incomplete. Common publishers, syndicated text and edited copies may remain. The sampling scheme is not a publisher-held-out or temporal study. Cross-dataset degradation cannot be attributed to one mechanism without controlled follow-up experiments.
+
+Scale and uncertainty. Article experiments use a reduced quick-mode sample and one seed. Full-data runs, repeated splits, bootstrap intervals and paired statistical tests are not reported as completed. Timings are local observations, and resident memory is a process snapshot. No trained transformer baseline supports a numerical claim of speed-up or competitive parity.
+
+Language and evidence. English word/character features and Twitter-pretrained mean GloVe do not establish multilingual robustness. Mean pooling ignores order and the models do not retrieve evidence. Truth can depend on time, geography, event details and source corroboration that are absent from the model input.
+
+Explanation scope. Exact transformed-feature contributions faithfully describe the fitted linear function. They do not establish causal reasoning, factual justification or stable behavior under adversarial edits. Uncalibrated margins must not be read as reliable likelihoods. Human review and independent evidence remain necessary.
+
+9. Conclusion and future work
+
+The implemented Phase 2 project retains the original three objectives and supplies a working classical NLP pipeline with genuine-data evaluation, transfer audits and inspectable linear decisions. Source-validation selection yields ISOT test accuracy 100.00%, WELFake 97.83%, and restricted LIAR 64.41%. A Reuters-deletion diagnostic flips a selected ISOT prediction despite its perfect in-domain test, highlighting source shortcuts. These are measured quick-mode outcomes rather than promised full-corpus results. The selected identities and all associated costs are recoverable from experiment files.
+
+RQ1 is partially answered within the classical candidate set: the study measures the trade-off between quality, fit cost, inference cost and model size. It cannot establish equivalence to transformer architectures. RQ2 measures an ISOT-to-WELFake accuracy drop of 20.14 percentage points while documenting overlapping article origins and non-equivalent statement labels. RQ3 demonstrates exact local and global explanations for suitable linear models, with explicit limits on their interpretation.
+
+Future work should repeat the protocol over multiple seeds and full cleaned collections, hold out publishers and time periods, evaluate calibration, audit semantic near-duplicates, and add a matched transformer baseline under the same hardware budget. Evidence retrieval, multilingual evaluation and social-context modeling are extensions of the project rather than completed contributions. The operational output remains a review aid that predicts dataset-label patterns, not a verified factual verdict.
+
+PAGE 14
+
+References
+
+[1] P. Meel and D. K. Vishwakarma, "A temporal ensembling based semi-supervised ConvNet for the detection of fake news articles," Expert Systems with Applications, vol. 177, Art. 115002, 2021, doi: 10.1016/j.eswa.2021.115002.
+
+[2] J. Y. Khan, M. T. I. Khondaker, S. Afroz, G. Uddin, and A. Iqbal, "A benchmark study of machine learning models for online fake news detection," Machine Learning with Applications, vol. 4, Art. 100032, 2021, doi: 10.1016/j.mlwa.2021.100032.
+
+[3] J. A. Nasir, O. S. Khan, and I. Varlamis, "Fake news detection: A hybrid CNN-RNN based deep learning approach," International Journal of Information Management Data Insights, vol. 1, no. 1, Art. 100007, 2021, doi: 10.1016/j.jjimei.2020.100007.
+
+[4] R. K. Kaliyar, A. Goswami, and P. Narang, "FakeBERT: Fake news detection in social media with a BERT-based deep learning approach," Multimedia Tools and Applications, vol. 80, pp. 11765-11788, 2021, doi: 10.1007/s11042-020-10183-2.
+
+[5] P. Meesad, "Thai Fake News Detection Based on Information Retrieval, Natural Language Processing and Machine Learning," SN Computer Science, vol. 2, Art. 425, 2021, doi: 10.1007/s42979-021-00775-6.
+
+[6] M. F. Mridha, A. J. Keya, M. A. Hamid, M. M. Monowar, and M. S. Rahman, "A Comprehensive Review on Fake News Detection With Deep Learning," IEEE Access, vol. 9, pp. 156151-156170, 2021, doi: 10.1109/ACCESS.2021.3129329.
+
+[7] S. Raza and C. Ding, "Fake news detection based on news content and social contexts: a transformer-based approach," International Journal of Data Science and Analytics, vol. 13, pp. 335-362, 2022, doi: 10.1007/s41060-021-00302-z.
+
+[8] W. Xu, J. Wu, Q. Liu, S. Wu, and L. Wang, "Evidence-aware Fake News Detection with Graph Neural Networks," Proceedings of the ACM Web Conference 2022, pp. 2501-2510, 2022, doi: 10.1145/3485447.3512122.
+
+[9] M. Aljabri, D. M. Alomari, and M. Aboulnour, "Fake News Detection Using Machine Learning Models," 2022 14th International Conference on Computational Intelligence and Communication Networks (CICN), pp. 473-477, 2022, doi: 10.1109/CICN56167.2022.10008340.
+
+[10] S. P. Devika, M. R. Pooja, M. S. Arpitha, and V. Ravi, "BERT Transformer-Based Fake News Detection in Twitter Social Media," Data Intelligence and Cognitive Informatics, Algorithms for Intelligent Systems, pp. 95-102, Springer, 2023, doi: 10.1007/978-981-19-6004-8_8.
+
+[11] M. A. Shaik, M. Y. Sree, S. S. Vyshnavi, T. Ganesh, D. Sushmitha, and N. Shreya, "Fake News Detection using NLP," 2023 International Conference on Innovative Data Communication Technologies and Application (ICIDCA), pp. 399-405, 2023, doi: 10.1109/ICIDCA56705.2023.10100305.
+
+[12] E. Essa, K. Omar, and A. Alqahtani, "Fake news detection based on a hybrid BERT and LightGBM models," Complex & Intelligent Systems, vol. 9, pp. 6581-6592, 2023, doi: 10.1007/s40747-023-01098-0.
+
+[13] P. K. Verma, P. Agrawal, V. Madaan, and R. Prodan, "MCred: multi-modal message credibility for fake news detection using BERT and CNN," Journal of Ambient Intelligence and Humanized Computing, vol. 14, pp. 10617-10629, 2023, doi: 10.1007/s12652-022-04338-2.
+
+[14] G. G. Devarajan, S. M. Nagarajan, S. I. Amanullah, S. S. A. Mary, and A. K. Bashir, "AI-Assisted Deep NLP-Based Approach for Prediction of Fake News From Social Media Users," IEEE Transactions on Computational Social Systems, vol. 11, no. 4, pp. 4975-4985, 2024, doi: 10.1109/TCSS.2023.3259480.
+
+[15] T. Mahmud, T. Akter, M. T. Aziz, M. K. Uddin, M. S. Hossain, and K. Andersson, "Integration of NLP and Deep Learning for Automated Fake News Detection," 2024 Second International Conference on Inventive Computing and Informatics (ICICI), pp. 398-404, 2024, doi: 10.1109/ICICI62254.2024.00072.
+
+[16] W. Y. Wang, "Liar, Liar Pants on Fire: A New Benchmark Dataset for Fake News Detection," Proc. ACL, vol. 2, pp. 422-426, 2017, doi: 10.18653/v1/P17-2067. https://aclanthology.org/P17-2067/
+
+[17] P. K. Verma, P. Agrawal and R. Prodan, "WELFake dataset for fake news detection in text data," Zenodo, version 0.1, 2021, doi: 10.5281/zenodo.4561253. https://zenodo.org/records/4561253
+
+[18] J. Pennington, R. Socher and C. D. Manning, "GloVe: Global Vectors for Word Representation," Proc. EMNLP, pp. 1532-1543, 2014, doi: 10.3115/v1/D14-1162. Pretrained vector source: https://nlp.stanford.edu/projects/glove/; compact repack: https://zenodo.org/records/3237458.
+
+[19] ISOT Research Lab, "Fake News Detection Datasets," University of Victoria. https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/ (accessed 18 November 2026).
+
+Evidence and supplementary material
+
+The code archive contains the complete literature matrix and correction log, preprocessing and label audits, machine-readable results and predictions, fitted models, source configuration, tests, source for this article and slide deck, and a reproducibility manifest. Some original full texts remain inaccessible; access status is recorded rather than implied. The Phase 1 Turnitin placeholder is not reused as a plagiarism report. Data acquisition hashes identify the exact downloaded inputs; raw news datasets and the pretrained vector archive are not redistributed.

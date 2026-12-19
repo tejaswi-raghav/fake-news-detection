@@ -1,0 +1,84 @@
+{
+  "pdf_pages": 14,
+  "abstract_words": 215,
+  "body_text_bounds_pass": true,
+  "pages": [
+    {
+      "page": 1,
+      "lowest_body_baseline_pt": 240.09,
+      "highest_body_baseline_pt": 764.89
+    },
+    {
+      "page": 2,
+      "lowest_body_baseline_pt": 82.19000000000003,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 3,
+      "lowest_body_baseline_pt": 100.97900999999999,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 4,
+      "lowest_body_baseline_pt": 240.1505,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 5,
+      "lowest_body_baseline_pt": 257.4635,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 6,
+      "lowest_body_baseline_pt": 66.59,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 7,
+      "lowest_body_baseline_pt": 170.09,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 8,
+      "lowest_body_baseline_pt": 137.4347,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 9,
+      "lowest_body_baseline_pt": 86.39000000000001,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 10,
+      "lowest_body_baseline_pt": 75.01617999999999,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 11,
+      "lowest_body_baseline_pt": 75.69,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 12,
+      "lowest_body_baseline_pt": 78.96715,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 13,
+      "lowest_body_baseline_pt": 203.09,
+      "highest_body_baseline_pt": 770.89
+    },
+    {
+      "page": 14,
+      "lowest_body_baseline_pt": 86.39,
+      "highest_body_baseline_pt": 770.89
+    }
+  ],
+  "visual_review": "All 14 pages inspected in montage; dense literature, results, explanation and references inspected at 1400px. Latest heatmap footnote and ablation legend corrections verified. No spill pages, clipping or overlapping labels observed.",
+  "slides_visual_review": "All 12 slide renders inspected by presentation author; native charts/tables and finalizer receipt retained.",
+  "tests": {
+    "passed": 11,
+    "last_root_run_seconds": 2.9
+  },
+  "dependency_check": "pip check passed; pinned requirements recheck succeeded"
+}

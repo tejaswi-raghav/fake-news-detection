@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_07_RF_char",
+  "dataset": "LIAR",
+  "model": "RF",
+  "representation": "char",
+  "config": {
+    "model": "RF",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6586294416243654,
+  "validation_macro_f1": 0.6353753291946407,
+  "train_seconds": 2.9893642091192305
+}

@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_27_RF_glove",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "glove",
+  "config": {
+    "model": "RF",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8816666666666667,
+  "validation_macro_f1": 0.8815715949748548,
+  "train_seconds": 7.583952582906932
+}

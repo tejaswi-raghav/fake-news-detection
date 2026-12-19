@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_10_LR_style",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "style",
+  "config": {
+    "model": "LR",
+    "rep": "style",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.567258883248731,
+  "validation_macro_f1": 0.49100524891129127,
+  "train_seconds": 0.17780374991707504
+}

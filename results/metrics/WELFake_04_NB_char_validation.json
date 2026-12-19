@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_04_NB_char",
+  "dataset": "WELFake",
+  "model": "NB",
+  "representation": "char",
+  "config": {
+    "model": "NB",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9,
+  "validation_macro_f1": 0.8999822190611664,
+  "train_seconds": 14.512201166944578
+}

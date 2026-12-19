@@ -1,0 +1,42 @@
+{
+  "run": "ISOT_06_SVM_char",
+  "dataset": "ISOT",
+  "model": "SVM",
+  "representation": "char",
+  "config": {
+    "model": "SVM",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.995,
+  "validation_macro_f1": 0.9949998749968749,
+  "train_seconds": 13.381728499894962,
+  "n": 600,
+  "accuracy": 0.9966666666666667,
+  "precision": 1.0,
+  "recall": 0.9933333333333333,
+  "f1": 0.9966555183946488,
+  "macro_f1": 0.9966666296292181,
+  "weighted_f1": 0.996666629629218,
+  "confusion_matrix": [
+    [
+      300,
+      0
+    ],
+    [
+      2,
+      298
+    ]
+  ],
+  "roc_auc": 0.9998111111111111,
+  "average_precision": 0.9998212407991588,
+  "batch_ms_per_record": 2.646778749767691,
+  "single_ms_median": 1.3524169335141778,
+  "single_ms_p95": 1.4881146140396597,
+  "artifact_bytes": 201687,
+  "process_rss_mb": 121.734375,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

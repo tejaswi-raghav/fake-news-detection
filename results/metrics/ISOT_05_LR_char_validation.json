@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_05_LR_char",
+  "dataset": "ISOT",
+  "model": "LR",
+  "representation": "char",
+  "config": {
+    "model": "LR",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.985,
+  "validation_macro_f1": 0.9849996249906248,
+  "train_seconds": 10.566153333056718
+}

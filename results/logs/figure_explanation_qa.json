@@ -1,0 +1,102 @@
+{
+  "files": {
+    "figure01_architecture.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure01_architecture.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure02_workflow.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure02_workflow.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure03_class_distribution.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure03_class_distribution.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure04_model_comparison.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure04_model_comparison.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure05_confusion_matrix.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure05_confusion_matrix.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure06_cross_dataset.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure06_cross_dataset.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure07_accuracy_latency.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure07_accuracy_latency.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure08_global_features.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure08_global_features.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure08b_selected_importance.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure08b_selected_importance.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure09_local_explanation.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure09_local_explanation.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure09b_linear_contributions.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure09b_linear_contributions.svg": {
+      "format": "SVG",
+      "ok": true
+    },
+    "figure10_ablation.png": {
+      "format": "PNG",
+      "ok": true
+    },
+    "figure10_ablation.svg": {
+      "format": "SVG",
+      "ok": true
+    }
+  },
+  "linear_all_persisted_contributions_reconstruct_scores": true,
+  "visual_review": "Inspected architecture, distribution, baseline comparison, confusion matrices, transfer heatmap, accuracy/latency, global features, local deletion, ablation. Fixed footnote/xlabel overlap, ablation legend, CM contrast, and quoted literal char features."
+}

@@ -1,0 +1,42 @@
+{
+  "run": "WELFake_07_RF_char",
+  "dataset": "WELFake",
+  "model": "RF",
+  "representation": "char",
+  "config": {
+    "model": "RF",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9533333333333334,
+  "validation_macro_f1": 0.9532814238042269,
+  "train_seconds": 20.74391983402893,
+  "n": 600,
+  "accuracy": 0.9633333333333334,
+  "precision": 0.9426751592356688,
+  "recall": 0.9866666666666667,
+  "f1": 0.9641693811074918,
+  "macro_f1": 0.9633133594957255,
+  "weighted_f1": 0.9633133594957254,
+  "confusion_matrix": [
+    [
+      282,
+      18
+    ],
+    [
+      4,
+      296
+    ]
+  ],
+  "roc_auc": 0.9946333333333334,
+  "average_precision": 0.9936807754725793,
+  "batch_ms_per_record": 3.9538499992340803,
+  "single_ms_median": 16.70420845039189,
+  "single_ms_p95": 17.467276460956782,
+  "artifact_bytes": 494552,
+  "process_rss_mb": 434.75,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

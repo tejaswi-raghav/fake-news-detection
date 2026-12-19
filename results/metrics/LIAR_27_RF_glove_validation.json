@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_27_RF_glove",
+  "dataset": "LIAR",
+  "model": "RF",
+  "representation": "glove",
+  "config": {
+    "model": "RF",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.5913705583756346,
+  "validation_macro_f1": 0.5795731707317073,
+  "train_seconds": 3.0488650409970433
+}

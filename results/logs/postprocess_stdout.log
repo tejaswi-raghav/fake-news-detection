@@ -1,0 +1,17 @@
+RUN evaluate
+{'n': 600, 'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'macro_f1': 1.0, 'weighted_f1': 1.0, 'confusion_matrix': [[300, 0], [0, 300]], 'roc_auc': 1.0, 'average_precision': 1.0}
+RUN cross
+ISOT ISOT {'n': 600, 'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0, 'macro_f1': 1.0, 'weighted_f1': 1.0, 'confusion_matrix': [[300, 0], [0, 300]], 'roc_auc': 1.0, 'average_precision': 1.0}
+ISOT WELFake {'n': 561, 'accuracy': 0.7985739750445633, 'precision': 0.710997442455243, 'recall': 1.0, 'f1': 0.8310911808669657, 'macro_f1': 0.7908215286233282, 'weighted_f1': 0.7904626190667896, 'confusion_matrix': [[170, 113], [0, 278]], 'roc_auc': 0.9649947886213998, 'average_precision': 0.9595769781224223}
+ISOT LIAR {'n': 784, 'accuracy': 0.42857142857142855, 'precision': 0.42857142857142855, 'recall': 1.0, 'f1': 0.6, 'macro_f1': 0.3, 'weighted_f1': 0.2571428571428571, 'confusion_matrix': [[0, 448], [0, 336]], 'roc_auc': 0.5164952699829932, 'average_precision': 0.44023687110231013}
+WELFake ISOT {'n': 570, 'accuracy': 0.9929824561403509, 'precision': 1.0, 'recall': 0.9859649122807017, 'f1': 0.9929328621908127, 'macro_f1': 0.9929821105379151, 'weighted_f1': 0.992982110537915, 'confusion_matrix': [[285, 0], [4, 281]], 'roc_auc': 0.9999015081563558, 'average_precision': 0.9999041973534519}
+WELFake WELFake {'n': 600, 'accuracy': 0.9783333333333334, 'precision': 0.9767441860465116, 'recall': 0.98, 'f1': 0.978369384359401, 'macro_f1': 0.978333273147981, 'weighted_f1': 0.9783332731479809, 'confusion_matrix': [[293, 7], [6, 294]], 'roc_auc': 0.9972333333333334, 'average_precision': 0.9973611205694112}
+WELFake LIAR {'n': 784, 'accuracy': 0.4387755102040816, 'precision': 0.43246753246753245, 'recall': 0.9910714285714286, 'f1': 0.6021699819168174, 'macro_f1': 0.3248945147679325, 'weighted_f1': 0.2852837337466632, 'confusion_matrix': [[11, 437], [3, 333]], 'roc_auc': 0.518900138180272, 'average_precision': 0.4417909403666493}
+LIAR ISOT {'n': 600, 'accuracy': 0.545, 'precision': 0.5645933014354066, 'recall': 0.3933333333333333, 'f1': 0.4636542239685658, 'macro_f1': 0.5342873145892033, 'weighted_f1': 0.5342873145892033, 'confusion_matrix': [[209, 91], [182, 118]], 'roc_auc': 0.5802555555555555, 'average_precision': 0.5724267081394064}
+LIAR WELFake {'n': 600, 'accuracy': 0.6016666666666667, 'precision': 0.6431924882629108, 'recall': 0.45666666666666667, 'f1': 0.5341130604288499, 'macro_f1': 0.5931118431693012, 'weighted_f1': 0.5931118431693012, 'confusion_matrix': [[224, 76], [163, 137]], 'roc_auc': 0.6408777777777777, 'average_precision': 0.6210077767537325}
+LIAR LIAR {'n': 784, 'accuracy': 0.6441326530612245, 'precision': 0.5798319327731093, 'recall': 0.6160714285714286, 'f1': 0.5974025974025974, 'macro_f1': 0.6392727272727272, 'weighted_f1': 0.6452541743970315, 'confusion_matrix': [[298, 150], [129, 207]], 'roc_auc': 0.7010987988945578, 'average_precision': 0.637130582888043}
+RUN explain
+Saved exact linear and selected-pipeline deletion explanations
+RUN figures
+Matplotlib is building the font cache; this may take a moment.
+Saved 10 figures as PNG and SVG

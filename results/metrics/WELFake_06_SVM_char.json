@@ -1,0 +1,42 @@
+{
+  "run": "WELFake_06_SVM_char",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "char",
+  "config": {
+    "model": "SVM",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9716666666666667,
+  "validation_macro_f1": 0.9716646989374262,
+  "train_seconds": 16.18744262494147,
+  "n": 600,
+  "accuracy": 0.9783333333333334,
+  "precision": 0.9767441860465116,
+  "recall": 0.98,
+  "f1": 0.978369384359401,
+  "macro_f1": 0.978333273147981,
+  "weighted_f1": 0.9783332731479809,
+  "confusion_matrix": [
+    [
+      293,
+      7
+    ],
+    [
+      6,
+      294
+    ]
+  ],
+  "roc_auc": 0.9972333333333334,
+  "average_precision": 0.9973611205694112,
+  "batch_ms_per_record": 3.7293120799586177,
+  "single_ms_median": 3.2134579960256815,
+  "single_ms_p95": 3.495219186879695,
+  "artifact_bytes": 202748,
+  "process_rss_mb": 439.09375,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": true
+}

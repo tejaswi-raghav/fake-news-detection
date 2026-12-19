@@ -1,0 +1,42 @@
+{
+  "run": "ISOT_12_SVM_word",
+  "dataset": "ISOT",
+  "model": "SVM",
+  "representation": "word",
+  "config": {
+    "model": "SVM",
+    "rep": "word",
+    "C": 0.1
+  },
+  "validation_accuracy": 0.9766666666666667,
+  "validation_macro_f1": 0.976665629583537,
+  "train_seconds": 3.8677759589627385,
+  "n": 600,
+  "accuracy": 0.9766666666666667,
+  "precision": 0.9831081081081081,
+  "recall": 0.97,
+  "f1": 0.9765100671140939,
+  "macro_f1": 0.976665629583537,
+  "weighted_f1": 0.9766656295835371,
+  "confusion_matrix": [
+    [
+      295,
+      5
+    ],
+    [
+      9,
+      291
+    ]
+  ],
+  "roc_auc": 0.9942888888888889,
+  "average_precision": 0.9958890823199628,
+  "batch_ms_per_record": 0.36600207909941673,
+  "single_ms_median": 0.7676873356103897,
+  "single_ms_p95": 0.8287873351946474,
+  "artifact_bytes": 225229,
+  "process_rss_mb": 190.84375,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

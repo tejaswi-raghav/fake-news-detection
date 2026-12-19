@@ -1,0 +1,42 @@
+{
+  "run": "WELFake_26_SVM_glove",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "glove",
+  "config": {
+    "model": "SVM",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8116666666666666,
+  "validation_macro_f1": 0.8116033444574426,
+  "train_seconds": 3.75937445810996,
+  "n": 600,
+  "accuracy": 0.785,
+  "precision": 0.7979094076655052,
+  "recall": 0.7633333333333333,
+  "f1": 0.7802385008517888,
+  "macro_f1": 0.7848990220409026,
+  "weighted_f1": 0.7848990220409026,
+  "confusion_matrix": [
+    [
+      242,
+      58
+    ],
+    [
+      71,
+      229
+    ]
+  ],
+  "roc_auc": 0.8722555555555555,
+  "average_precision": 0.8682635237398616,
+  "batch_ms_per_record": 0.3984891693107784,
+  "single_ms_median": 0.6914166733622551,
+  "single_ms_p95": 0.813685660250485,
+  "artifact_bytes": 4001460,
+  "process_rss_mb": 442.296875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

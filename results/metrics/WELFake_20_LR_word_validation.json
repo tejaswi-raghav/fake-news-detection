@@ -1,0 +1,18 @@
+{
+  "run": "WELFake_20_LR_word",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "word",
+  "config": {
+    "model": "LR",
+    "rep": "word",
+    "C": 1.0,
+    "max_features": 6000,
+    "min_df": 3,
+    "max_df": 0.95,
+    "sublinear_tf": false
+  },
+  "validation_accuracy": 0.9166666666666666,
+  "validation_macro_f1": 0.9166629627983466,
+  "train_seconds": 3.83166716597043
+}

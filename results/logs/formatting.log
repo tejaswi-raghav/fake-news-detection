@@ -1,0 +1,18 @@
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/benchmark.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/audit_data.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/common.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/predict.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/models.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/evaluate.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/download_data.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/cross_dataset.py
+reformatted scripts/run_all.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/features.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/tests/test_pipeline.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/train.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/explain.py
+reformatted /Users/raghavb/Documents/Codex/2026-11-18/concept-integration-assessment-2-model-design/work/fake-news-detection/src/preprocess.py
+reformatted scripts/generate_figures.py
+
+All done! ✨ 🍰 ✨
+15 files reformatted, 1 file left unchanged.

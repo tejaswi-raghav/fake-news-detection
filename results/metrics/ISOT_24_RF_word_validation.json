@@ -1,0 +1,16 @@
+{
+  "run": "ISOT_24_RF_word",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "word",
+  "config": {
+    "model": "RF",
+    "rep": "word",
+    "n_estimators": 120,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "validation_accuracy": 0.9916666666666667,
+  "validation_macro_f1": 0.9916666435184542,
+  "train_seconds": 4.394359250087291
+}

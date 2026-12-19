@@ -1,0 +1,15 @@
+{
+  "run": "ISOT_15_LR_word",
+  "dataset": "ISOT",
+  "model": "LR",
+  "representation": "word",
+  "config": {
+    "model": "LR",
+    "rep": "word",
+    "C": 1.0,
+    "lowercase": false
+  },
+  "validation_accuracy": 0.9783333333333334,
+  "validation_macro_f1": 0.9783327916531246,
+  "train_seconds": 3.9878133749589324
+}

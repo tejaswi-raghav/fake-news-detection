@@ -1,0 +1,43 @@
+{
+  "run": "WELFake_15_LR_word",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "word",
+  "config": {
+    "model": "LR",
+    "rep": "word",
+    "C": 1.0,
+    "lowercase": false
+  },
+  "validation_accuracy": 0.9366666666666666,
+  "validation_macro_f1": 0.9366638517267434,
+  "train_seconds": 3.7066319999285042,
+  "n": 600,
+  "accuracy": 0.9333333333333333,
+  "precision": 0.9276315789473685,
+  "recall": 0.94,
+  "f1": 0.9337748344370861,
+  "macro_f1": 0.9333303702386773,
+  "weighted_f1": 0.9333303702386773,
+  "confusion_matrix": [
+    [
+      278,
+      22
+    ],
+    [
+      18,
+      282
+    ]
+  ],
+  "roc_auc": 0.9881888888888888,
+  "average_precision": 0.9882842321628234,
+  "batch_ms_per_record": 0.5428979196585715,
+  "single_ms_median": 1.0271460050716996,
+  "single_ms_p95": 1.1449687182903292,
+  "artifact_bytes": 177947,
+  "process_rss_mb": 433.953125,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

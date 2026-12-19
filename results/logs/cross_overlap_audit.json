@@ -1,0 +1,62 @@
+{
+  "ISOT->ISOT": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 600
+  },
+  "ISOT->WELFake": {
+    "removed_exact": 39,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 561,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "ISOT->LIAR": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 784,
+    "target_after": 784,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "WELFake->ISOT": {
+    "removed_exact": 30,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 570,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "WELFake->WELFake": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 600
+  },
+  "WELFake->LIAR": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 784,
+    "target_after": 784,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "LIAR->ISOT": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 600,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "LIAR->WELFake": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 600,
+    "target_after": 600,
+    "near_rule": "nearest hashed word-trigram cosine >=0.92, then true trigram Jaccard >=0.80; exact canonical/title/prefix keys first"
+  },
+  "LIAR->LIAR": {
+    "removed_exact": 0,
+    "removed_near": 0,
+    "target_before": 784,
+    "target_after": 784
+  }
+}

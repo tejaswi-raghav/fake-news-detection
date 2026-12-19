@@ -1,0 +1,44 @@
+{
+  "run": "ISOT_23_RF_word",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "word",
+  "config": {
+    "model": "RF",
+    "rep": "word",
+    "n_estimators": 40,
+    "max_depth": 15,
+    "min_samples_leaf": 4
+  },
+  "validation_accuracy": 0.9783333333333334,
+  "validation_macro_f1": 0.9783318285992082,
+  "train_seconds": 2.872128332965076,
+  "n": 600,
+  "accuracy": 0.9766666666666667,
+  "precision": 0.9831081081081081,
+  "recall": 0.97,
+  "f1": 0.9765100671140939,
+  "macro_f1": 0.976665629583537,
+  "weighted_f1": 0.9766656295835371,
+  "confusion_matrix": [
+    [
+      295,
+      5
+    ],
+    [
+      9,
+      291
+    ]
+  ],
+  "roc_auc": 0.9944555555555555,
+  "average_precision": 0.9962161228520253,
+  "batch_ms_per_record": 0.507434168830514,
+  "single_ms_median": 14.720395556651056,
+  "single_ms_p95": 16.285346262156963,
+  "artifact_bytes": 317700,
+  "process_rss_mb": 217.984375,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

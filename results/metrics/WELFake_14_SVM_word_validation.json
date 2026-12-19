@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_14_SVM_word",
+  "dataset": "WELFake",
+  "model": "SVM",
+  "representation": "word",
+  "config": {
+    "model": "SVM",
+    "rep": "word",
+    "C": 10.0
+  },
+  "validation_accuracy": 0.9466666666666667,
+  "validation_macro_f1": 0.9466571834992887,
+  "train_seconds": 3.6332944580353796
+}

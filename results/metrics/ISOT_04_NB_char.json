@@ -1,0 +1,42 @@
+{
+  "run": "ISOT_04_NB_char",
+  "dataset": "ISOT",
+  "model": "NB",
+  "representation": "char",
+  "config": {
+    "model": "NB",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9533333333333334,
+  "validation_macro_f1": 0.9533001245330013,
+  "train_seconds": 11.262705583125353,
+  "n": 600,
+  "accuracy": 0.9533333333333334,
+  "precision": 0.9689655172413794,
+  "recall": 0.9366666666666666,
+  "f1": 0.9525423728813559,
+  "macro_f1": 0.9533203667685468,
+  "weighted_f1": 0.9533203667685469,
+  "confusion_matrix": [
+    [
+      291,
+      9
+    ],
+    [
+      19,
+      281
+    ]
+  ],
+  "roc_auc": 0.9879444444444445,
+  "average_precision": 0.9907932149765502,
+  "batch_ms_per_record": 3.272364588920027,
+  "single_ms_median": 1.951062586158514,
+  "single_ms_p95": 2.3673189338296656,
+  "artifact_bytes": 415724,
+  "process_rss_mb": 115.21875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

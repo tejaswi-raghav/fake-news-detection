@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_04_NB_char",
+  "dataset": "ISOT",
+  "model": "NB",
+  "representation": "char",
+  "config": {
+    "model": "NB",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9533333333333334,
+  "validation_macro_f1": 0.9533001245330013,
+  "train_seconds": 11.262705583125353
+}

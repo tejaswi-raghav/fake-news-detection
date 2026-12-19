@@ -1,0 +1,16 @@
+{
+  "run": "LIAR_23_RF_word",
+  "dataset": "LIAR",
+  "model": "RF",
+  "representation": "word",
+  "config": {
+    "model": "RF",
+    "rep": "word",
+    "n_estimators": 40,
+    "max_depth": 15,
+    "min_samples_leaf": 4
+  },
+  "validation_accuracy": 0.5774111675126904,
+  "validation_macro_f1": 0.46516164142325167,
+  "train_seconds": 0.30485062510706484
+}

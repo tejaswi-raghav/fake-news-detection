@@ -1,0 +1,42 @@
+{
+  "run": "LIAR_05_LR_char",
+  "dataset": "LIAR",
+  "model": "LR",
+  "representation": "char",
+  "config": {
+    "model": "LR",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6510152284263959,
+  "validation_macro_f1": 0.6436880831997369,
+  "train_seconds": 1.6111907081212848,
+  "n": 784,
+  "accuracy": 0.6492346938775511,
+  "precision": 0.6168582375478927,
+  "recall": 0.4791666666666667,
+  "f1": 0.5393634840871022,
+  "macro_f1": 0.6280751509003997,
+  "weighted_f1": 0.6407482461594423,
+  "confusion_matrix": [
+    [
+      348,
+      100
+    ],
+    [
+      175,
+      161
+    ]
+  ],
+  "roc_auc": 0.6933062287414966,
+  "average_precision": 0.6049609716398632,
+  "batch_ms_per_record": 0.14119500061497092,
+  "single_ms_median": 0.7808961672708392,
+  "single_ms_p95": 0.8810332859866323,
+  "artifact_bytes": 147704,
+  "process_rss_mb": 427.671875,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

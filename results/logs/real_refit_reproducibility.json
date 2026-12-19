@@ -1,0 +1,9 @@
+{
+  "dataset": "ISOT",
+  "selected_model": "RF/char",
+  "train_n": 2800,
+  "test_n": 600,
+  "same_predictions_all_test_records": true,
+  "refit_seconds": 15.399835500167683,
+  "purpose": "independent actual-data reproducibility check after candidate benchmark; not used for selection or main timing"
+}

@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_04_NB_char",
+  "dataset": "LIAR",
+  "model": "NB",
+  "representation": "char",
+  "config": {
+    "model": "NB",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6548223350253807,
+  "validation_macro_f1": 0.6493996793928092,
+  "train_seconds": 1.1687442921102047
+}

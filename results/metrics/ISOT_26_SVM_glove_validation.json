@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_26_SVM_glove",
+  "dataset": "ISOT",
+  "model": "SVM",
+  "representation": "glove",
+  "config": {
+    "model": "SVM",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8866666666666667,
+  "validation_macro_f1": 0.8866049293504241,
+  "train_seconds": 3.8702170001342893
+}

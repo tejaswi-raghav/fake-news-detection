@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_10_LR_style",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "style",
+  "config": {
+    "model": "LR",
+    "rep": "style",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6516666666666666,
+  "validation_macro_f1": 0.6496962078357427,
+  "train_seconds": 1.633552708895877
+}

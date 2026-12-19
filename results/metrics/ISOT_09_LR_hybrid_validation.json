@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_09_LR_hybrid",
+  "dataset": "ISOT",
+  "model": "LR",
+  "representation": "hybrid",
+  "config": {
+    "model": "LR",
+    "rep": "hybrid",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9866666666666667,
+  "validation_macro_f1": 0.9866665185168724,
+  "train_seconds": 24.001675416948274
+}

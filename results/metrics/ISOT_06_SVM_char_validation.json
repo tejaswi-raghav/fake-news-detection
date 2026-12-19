@@ -1,0 +1,14 @@
+{
+  "run": "ISOT_06_SVM_char",
+  "dataset": "ISOT",
+  "model": "SVM",
+  "representation": "char",
+  "config": {
+    "model": "SVM",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.995,
+  "validation_macro_f1": 0.9949998749968749,
+  "train_seconds": 13.381728499894962
+}

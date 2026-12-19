@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_07_RF_char",
+  "dataset": "WELFake",
+  "model": "RF",
+  "representation": "char",
+  "config": {
+    "model": "RF",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9533333333333334,
+  "validation_macro_f1": 0.9532814238042269,
+  "train_seconds": 20.74391983402893
+}

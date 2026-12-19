@@ -1,0 +1,4 @@
+dataset,run,correct,n,accuracy,ci95_low,ci95_high,method
+ISOT,ISOT_07_RF_char,600,600,1.0,0.9938707286693308,1.0,Clopper-Pearson exact binomial; conditional on fixed selected pipeline and observed sample; independent-trial assumption may be violated by shared sources
+WELFake,WELFake_06_SVM_char,587,600,0.9783333333333334,0.9632343115655067,0.9884141744311549,Clopper-Pearson exact binomial; conditional on fixed selected pipeline and observed sample; independent-trial assumption may be violated by shared sources
+LIAR,LIAR_21_LR_word,505,784,0.6441326530612245,0.609488389570291,0.6776881460047173,Clopper-Pearson exact binomial; conditional on fixed selected pipeline and observed sample; independent-trial assumption may be violated by shared sources

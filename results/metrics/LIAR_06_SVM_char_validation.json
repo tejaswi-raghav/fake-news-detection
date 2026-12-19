@@ -1,0 +1,14 @@
+{
+  "run": "LIAR_06_SVM_char",
+  "dataset": "LIAR",
+  "model": "SVM",
+  "representation": "char",
+  "config": {
+    "model": "SVM",
+    "rep": "char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.6281725888324873,
+  "validation_macro_f1": 0.6233681281126483,
+  "train_seconds": 1.8410899171140045
+}

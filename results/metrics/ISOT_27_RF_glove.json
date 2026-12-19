@@ -1,0 +1,42 @@
+{
+  "run": "ISOT_27_RF_glove",
+  "dataset": "ISOT",
+  "model": "RF",
+  "representation": "glove",
+  "config": {
+    "model": "RF",
+    "rep": "glove",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.8816666666666667,
+  "validation_macro_f1": 0.8815715949748548,
+  "train_seconds": 7.583952582906932,
+  "n": 600,
+  "accuracy": 0.8733333333333333,
+  "precision": 0.8943661971830986,
+  "recall": 0.8466666666666667,
+  "f1": 0.8698630136986302,
+  "macro_f1": 0.8732431951610033,
+  "weighted_f1": 0.8732431951610033,
+  "confusion_matrix": [
+    [
+      270,
+      30
+    ],
+    [
+      46,
+      254
+    ]
+  ],
+  "roc_auc": 0.9397333333333333,
+  "average_precision": 0.9474750611543931,
+  "batch_ms_per_record": 0.35751916002482176,
+  "single_ms_median": 12.80402101110667,
+  "single_ms_p95": 14.34809174388647,
+  "artifact_bytes": 3608424,
+  "process_rss_mb": 291.28125,
+  "benchmark_batch_n": 100,
+  "benchmark_repeats": 5,
+  "benchmark_single_repeats": 20,
+  "selected": false
+}

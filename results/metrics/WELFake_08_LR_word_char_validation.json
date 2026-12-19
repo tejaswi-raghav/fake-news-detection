@@ -1,0 +1,14 @@
+{
+  "run": "WELFake_08_LR_word_char",
+  "dataset": "WELFake",
+  "model": "LR",
+  "representation": "word_char",
+  "config": {
+    "model": "LR",
+    "rep": "word_char",
+    "C": 1.0
+  },
+  "validation_accuracy": 0.9566666666666667,
+  "validation_macro_f1": 0.9566661851798354,
+  "train_seconds": 20.23507275013253
+}
